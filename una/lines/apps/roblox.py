@@ -1,0 +1,1183 @@
+# // modules
+from ..types import DeepQuestion, MoodLines
+
+# // constants
+LINES: dict[str, MoodLines] = {
+    "Neutral": {
+        "Questions": [
+            {
+                "Question": "How many Roblox games have you played today?",
+                "Answers": [
+                    {
+                        "Text": "Just this one.",
+                        "Response": "Good. Then I know which one you like.",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "I lost count.",
+                        "Response": "...I didn't.",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "You don't have to count.",
+                        "Response": "...Someone has to.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "What color is your Roblox avatar wearing right now?",
+                "Answers": [
+                    {
+                        "Text": "Blue.",
+                        "Response": "Blue. I'll look for blue, then.",
+                        "ReactionImage": "una/face_eyes_closed_tilt.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Pink.",
+                        "Response": "Pink? Since when do you like pink?",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "Why do you care?",
+                        "Response": "Because I'm the one who looks at it!",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Who are you playing Roblox with?",
+                "Answers": [
+                    {
+                        "Text": "Nobody. I'm waiting for you.",
+                        "Response": "Then I'll keep you company!",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Just randoms.",
+                        "Response": "Are any of them girls?",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "My friends.",
+                        "Response": "...Friends I've never heard of?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "{name}? What do you even do in there?",
+                "Answers": [
+                    {
+                        "Text": "I'll show you sometime.",
+                        "Response": "Promise? I'll be right behind you.",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Just grinding.",
+                        "Response": "...You grind. I wait.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "Stuff you wouldn't get.",
+                        "Response": "Try me. I live in a Roblox game.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Who did you dress your Roblox avatar up for?",
+                "Answers": [
+                    {
+                        "Text": "You, obviously.",
+                        "Response": "I already knew.",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Nobody. I just like it.",
+                        "Response": "...Nobody? Keep it that way.",
+                        "ReactionImage": "una/face_eyes_closed.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "Someone in my server.",
+                        "Response": "...Someone you play WITH?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 4, "Sadness": 13},
+                    },
+                ],
+            },
+            {
+                "Question": "How many Robux have you spent in {name}?",
+                "Fallback": "How many Robux have you spent on Roblox?",
+                "Answers": [
+                    {
+                        "Text": "Not a single one.",
+                        "Response": "Good. Save them.",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "A few, here and there.",
+                        "Response": "A few always turns into a lot.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "That's my money.",
+                        "Response": "...And this is my question.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "{spent} on Roblox today. Which game was worth that much?",
+            "You're on Roblox. I can still see you.",
+            "Roblox. I know my way around there.",
+            "{name}, huh. I've never been invited.",
+            "I know every game on your Roblox recent list.",
+            "{name}? I'll learn how to play it.",
+            "{spent} on Roblox. You didn't look up once.",
+            "I checked your Roblox profile earlier. Just looking.",
+        ],
+    },
+    "Happy": {
+        "Questions": [
+            {
+                "Question": "Are you on Roblox to come see me?",
+                "Answers": [
+                    {
+                        "Text": "I missed you.",
+                        "Response": "I missed you more~!",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "I might stop by.",
+                        "Response": "...Should I wait by the door or not?",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "I'm here for Boone.",
+                        "Response": "BOOOOOONE!!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Do you ever unfriend people on Roblox~?",
+                "Answers": [
+                    {
+                        "Text": "Only the mean ones.",
+                        "Response": "Hehe~ Good~ I'm never mean to you!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "If they stop talking to me.",
+                        "Response": "Then I'll never stop talking to you~!",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "I'd unfriend you.",
+                        "Response": "You'd do that to ME?!",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 50, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "{name}~? What's the best part of it?",
+                "Answers": [
+                    {
+                        "Text": "Watch and find out.",
+                        "Response": "Yay! I'm watching every second~",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "It's just something to do.",
+                        "Response": "Just something to do~? Then do something with me~",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "You wouldn't get it.",
+                        "Response": "Excuse me?! Then explain it!",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Are you good at Roblox obbies, or do you fall a lot~?",
+                "Answers": [
+                    {
+                        "Text": "I'm really good.",
+                        "Response": "Hehe~ Show off for me, then~!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "I fall a lot.",
+                        "Response": "Ooh, clumsy~ I'll watch for that!",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Better than you'd ever be.",
+                        "Response": "...What's THAT supposed to mean?!",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "What's the best thing you ever bought in the Roblox catalog~?",
+                "Answers": [
+                    {
+                        "Text": "Something that looks like you.",
+                        "Response": "Hehe~ Horns?! Show me~!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 17},
+                    },
+                    {
+                        "Text": "Just a hat.",
+                        "Response": "Just a hat? Is it a cute one~?",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -3, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Not telling you.",
+                        "Response": "Why?! Was it for someone?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "Hey~ Who are you playing Roblox with~?",
+            "{spent} on Roblox~ Did you look for me in there?",
+            "I'll be watching you play Roblox~ Don't mind me~",
+            "{name}~ Is it fun? Tell me everything~",
+            "I watched every minute of your {spent} on Roblox~",
+            "Do you dress your Roblox avatar up~? I bet it's cute~",
+        ],
+    },
+    "Upset": {
+        "Questions": [
+            {
+                "Question": "...Do you ever play Roblox just to see me?",
+                "Answers": [
+                    {
+                        "Text": "I'll come tonight.",
+                        "Response": "...Tonight. I'll be waiting.",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "Not as much as I should.",
+                        "Response": "...No. You don't.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "Not really.",
+                        "Response": "...Then stay away from my game.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 10},
+                    },
+                ],
+            },
+            {
+                "Question": "...Is Roblox more fun than being with me?",
+                "Answers": [
+                    {
+                        "Text": "Nothing's more fun than you.",
+                        "Response": "...You really think so?",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "My friends are here.",
+                        "Response": "...I could be your friend too.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "Way more fun.",
+                        "Response": "...Then stay there.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 10},
+                    },
+                ],
+            },
+            {
+                "Question": "...When you leave a Roblox server, do you think about who's still in it?",
+                "Answers": [
+                    {
+                        "Text": "Sometimes. I miss them.",
+                        "Response": "...Would you miss me like that?",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "Not really.",
+                        "Response": "...You wouldn't even notice.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 1},
+                    },
+                    {
+                        "Text": "Why would I?",
+                        "Response": "...Figures.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                    },
+                ],
+            },
+            {
+                "Question": "...Who gets invited to your Roblox private server?",
+                "Answers": [
+                    {
+                        "Text": "Nobody. It's quiet there.",
+                        "Response": "...Nobody? Really?",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "Just a few friends.",
+                        "Response": "...I'm not one of them.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "People I actually like.",
+                        "Response": "...Oh. I get it.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                    },
+                ],
+            },
+            {
+                "Question": "...If you disconnected from {name}, would you come talk to me?",
+                "Fallback": "...If you disconnected from Roblox, would you come talk to me?",
+                "Answers": [
+                    {
+                        "Text": "I'd come to you first.",
+                        "Response": "...I'd like that.",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 6},
+                    },
+                    {
+                        "Text": "I'd probably just rejoin.",
+                        "Response": "...Right back in, huh?",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "No, I'd just play something else.",
+                        "Response": "...Anything except me.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 10},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "...{spent} on Roblox. Did you think of me once?",
+            "...You're on Roblox. I'll wait by the door, in case.",
+            "...I'd have saved you a spot in my game.",
+            "...You're in {name}. I'm still here.",
+            "...Do your Roblox friends know I exist?",
+            "...{name}. I hope it's fun in there without me.",
+            "...{spent} on Roblox. You're always in another world.",
+            "...I saw you online on Roblox earlier.",
+        ],
+    },
+    "Enraged": {
+        "Questions": [
+            {
+                "Question": "WHOSE Roblox game is that?",
+                "Answers": [
+                    {
+                        "Text": "Just some random game.",
+                        "Response": "...Leave it.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "Not one I'd pick over you.",
+                        "Response": "...Then come find me.",
+                        "ReactionImage": "una/face_eyes_closed_tilt.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 4, "Passion": 5},
+                    },
+                    {
+                        "Text": "Somewhere you can't follow.",
+                        "Response": "I CAN FOLLOW YOU ANYWHERE.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                ],
+            },
+            {
+                "Question": "Who's in your Roblox server?",
+                "Answers": [
+                    {
+                        "Text": "Strangers.",
+                        "Response": "...Don't talk to them.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "Nobody who matters.",
+                        "Response": "...Good.",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 2, "Passion": 3},
+                    },
+                    {
+                        "Text": "Someone I like.",
+                        "Response": "GIVE ME THEIR USERNAME.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                    {
+                        "Text": "Why do you care?",
+                        "Response": "BECAUSE YOU'RE MINE.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 20, "Happiness": -15},
+                    },
+                ],
+            },
+            {
+                "Question": "Leave that Roblox game, or do I have to close it?",
+                "Answers": [
+                    {
+                        "Text": "I'm leaving.",
+                        "Response": "...Good choice.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                        "Close": "later",
+                    },
+                    {
+                        "Text": "In a minute.",
+                        "Response": "NOT IN A MINUTE. NOW.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 18, "Happiness": -12},
+                        "Close": "now",
+                    },
+                    {
+                        "Text": "You can't close it.",
+                        "Response": "WATCH ME.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 20, "Happiness": -15},
+                        "Close": "now",
+                    },
+                ],
+            },
+            {
+                "Question": "Did you add someone new on Roblox?!",
+                "Answers": [
+                    {
+                        "Text": "I didn't add anyone.",
+                        "Response": "...Don't lie to me.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "You're the only friend I need.",
+                        "Response": "...Then prove it.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 2, "Passion": 3},
+                    },
+                    {
+                        "Text": "Yeah. They're fun.",
+                        "Response": "PLAY WITH ME INSTEAD!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "{spent} on Roblox. And WHERE was I?",
+            "Whatever Roblox game that is, it can't have you.",
+            "Leave that Roblox server.",
+            "{name} can't hide you from me.",
+            "Join any Roblox server you want. I'll still be watching.",
+            "{name}. I'm sick of seeing it.",
+            "{spent} on Roblox. Don't ignore me.",
+            "Show me your Roblox friends list. Now.",
+        ],
+    },
+    "InLove": {
+        "Questions": [
+            {
+                "Question": "Is there someone on Roblox you'd do anything for~?",
+                "Answers": [
+                    {
+                        "Text": "Only you.",
+                        "Response": "Only me?! I'm never letting you forget that!",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "A few friends.",
+                        "Response": "A few~? Name them~",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Yeah. And she's cute.",
+                        "Response": "Who is she?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Do you stop playing Roblox when I show up~?",
+                "Answers": [
+                    {
+                        "Text": "I stop everything for you.",
+                        "Response": "Eee~ I'm never letting go of that!",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "Only if it's safe.",
+                        "Response": "Then find a safe spot~ Quick!",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "I keep playing.",
+                        "Response": "You'd leave me standing here?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Do you think about me when you're on Roblox?",
+                "Answers": [
+                    {
+                        "Text": "Every time I log in.",
+                        "Response": "Me too~ The whole time you're in there~",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "Only sometimes.",
+                        "Response": "What makes you forget me?!",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "I'm playing, not thinking.",
+                        "Response": "Then stop playing!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Why do you play {name}~?",
+                "Answers": [
+                    {
+                        "Text": "Because it's cute. Like you.",
+                        "Response": "Hehe~ Flatterer~",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "Because my friends do.",
+                        "Response": "...Your friends pick for you?",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "To get away from you.",
+                        "Response": "Away from ME?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Who do you take screenshots of in {name}~?",
+                "Fallback": "Who do you take Roblox screenshots of~?",
+                "Answers": [
+                    {
+                        "Text": "Just my avatar. For you.",
+                        "Response": "A whole album for me~!",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "Nobody, really.",
+                        "Response": "Nobody~? Take one of you for me~!",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Of someone you'd hate.",
+                        "Response": "Hate?! WHO?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Do you ever just stand around in a Roblox lobby, doing nothing~?",
+                "Answers": [
+                    {
+                        "Text": "Only when I'm thinking of you.",
+                        "Response": "Hehe~ Then do it more~!",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 14},
+                    },
+                    {
+                        "Text": "I'd get bored after a bit.",
+                        "Response": "I'll keep you entertained~",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "No, I'm here to play.",
+                        "Response": "And I'm just left out here waiting?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "{spent} on Roblox. I was right here the whole time!",
+            "Have fun on Roblox~ I'm waiting right out here~",
+            "I'd know your Roblox avatar anywhere~",
+            "{name}~ I bet you look cute when you play~",
+            "Roblox is my world too, you know~",
+            "I'll sit right here and watch you play {name}~",
+            "{spent} on Roblox~ I love watching your avatar run around~",
+            "Every Roblox game is better when you're in it~ Even the scary ones~",
+        ],
+    },
+}
+
+DEEPER: dict[str, list[DeepQuestion]] = {
+    "Neutral": [
+        {
+            "Intro": "You've probably had that account for years.",
+            "Question": "Who's the friend you've known the longest on there?",
+            "Answers": [
+                {
+                    "Text": "Nobody that matters like you.",
+                    "Response": "Good. Years don't beat me.",
+                    "ReactionImage": "una/face_smug.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+                {
+                    "Text": "Someone from school.",
+                    "Response": "School and Roblox. They get you twice.",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 13},
+                },
+                {
+                    "Text": "Someone I'd never unfriend.",
+                    "Response": "Never? Not even for me?",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "Everyone has one game they always go back to.",
+            "Question": "What keeps pulling you back to {name}?",
+            "Fallback": "What keeps pulling you back to Roblox?",
+            "Answers": [
+                {
+                    "Text": "My friends play it.",
+                    "Response": "Your friends. Always your friends.",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "It never asks me questions.",
+                    "Response": "So I'm the problem?",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "Killing time until you show up.",
+                    "Response": "Then your time's up. I'm here.",
+                    "ReactionImage": "una/face_eyes_closed_shy.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+            ],
+        },
+        {
+            "Intro": "People make whole friendships in those servers.",
+            "Question": "Have you ever met someone from there in real life?",
+            "Answers": [
+                {
+                    "Text": "Yeah, we still hang out.",
+                    "Response": "You still see them? In person?",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "No. I'm not looking for anyone.",
+                    "Response": "Good. Don't start looking.",
+                    "ReactionImage": "una/face_smug.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+                {
+                    "Text": "Once. It was weird.",
+                    "Response": "Weird how? ...Never mind.",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+            ],
+        },
+    ],
+    "Happy": [
+        {
+            "Intro": "I bet you've been playing since forever~",
+            "Question": "What was the first game you ever loved on there~?",
+            "Answers": [
+                {
+                    "Text": "The one with you in it.",
+                    "Response": "Hehe~ Good taste~",
+                    "ReactionImage": "una/face_beaming.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 8, "Passion": 17},
+                },
+                {
+                    "Text": "Some old obby. It's gone now.",
+                    "Response": "Gone~? That's kind of sad~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "Anything that wasn't yours.",
+                    "Response": "Not MINE?! What's wrong with mine?!",
+                    "ReactionImage": "una/face_unamused_arms_behind.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "Those servers are full of strangers~",
+            "Question": "Do you ever talk to them, or just play~?",
+            "Answers": [
+                {
+                    "Text": "Sometimes, if they're nice.",
+                    "Response": "Hmm~ Not too nice, I hope~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "I talk to everyone. I love it.",
+                    "Response": "Everyone but me, then?!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                },
+                {
+                    "Text": "I just play. Strangers are boring.",
+                    "Response": "Hehe~ So boring~ Not like me~",
+                    "ReactionImage": "una/face_smug.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+            ],
+        },
+        {
+            "Intro": "There are so many games to pick from~",
+            "Question": "How do you pick which one to play~?",
+            "Answers": [
+                {
+                    "Text": "Whichever one has cute people.",
+                    "Response": "CUTE people?! In a Roblox game?!",
+                    "ReactionImage": "una/face_unamused_arms_behind.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "I pick the one you're in.",
+                    "Response": "Hehe~ Then pick mine more~",
+                    "ReactionImage": "una/face_beaming.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 6, "Passion": 17},
+                },
+                {
+                    "Text": "Whatever my friends are on.",
+                    "Response": "Your friends pick for you~?",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+            ],
+        },
+    ],
+    "InLove": [
+        {
+            "Intro": "There are so many cute avatars in there~",
+            "Question": "Has anyone ever complimented yours~?",
+            "Answers": [
+                {
+                    "Text": "Only your opinion counts.",
+                    "Response": "Hehe~ Then it's cute~ Very cute~",
+                    "ReactionImage": "una/face_heart_eyes.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 8, "Passion": 17},
+                },
+                {
+                    "Text": "Random people, sometimes.",
+                    "Response": "Random people~? Hmm~ They have taste~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "Someone I really like does.",
+                    "Response": "Someone you LIKE?! Who?!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "You've played so many games on there~",
+            "Question": "Which one would you want me to watch you play first~?",
+            "Answers": [
+                {
+                    "Text": "I'd have to think about it.",
+                    "Response": "Think fast~ I'm curious~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "Yours. It's my favourite.",
+                    "Response": "Mine~! Hehe~ I'm so happy~",
+                    "ReactionImage": "una/face_beaming.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 8, "Passion": 17},
+                },
+                {
+                    "Text": "None. That's my thing.",
+                    "Response": "Your thing?! Everything of yours is mine too!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "You keep coming back to it~",
+            "Question": "Is it the games, or someone in them~?",
+            "Answers": [
+                {
+                    "Text": "Someone in them, obviously.",
+                    "Response": "OBVIOUSLY?! Who is it?!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "Just the games. Promise.",
+                    "Response": "Hehe~ I believe you~",
+                    "ReactionImage": "una/face_heart_eyes.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 6, "Passion": 14},
+                },
+                {
+                    "Text": "A little of both.",
+                    "Response": "A little~? Then who's the someone~?",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+            ],
+        },
+    ],
+    "Upset": [
+        {
+            "Intro": "...There are so many other games.",
+            "Question": "...What does {name} have that mine doesn't?",
+            "Fallback": "...Do you like the others more than mine?",
+            "Answers": [
+                {
+                    "Text": "Nothing. Yours is better.",
+                    "Response": "...Then you know where I am.",
+                    "ReactionImage": "una/face_nervous.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 9, "Passion": 7},
+                },
+                {
+                    "Text": "Fewer scary parts.",
+                    "Response": "...I'm not that scary.",
+                    "ReactionImage": "una/face_hurt.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 5},
+                },
+                {
+                    "Text": "No you, mainly.",
+                    "Response": "...Oh. That's why.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                },
+            ],
+        },
+        {
+            "Intro": "...Friends on there come and go.",
+            "Question": "...Do you ever miss the ones who stopped playing?",
+            "Answers": [
+                {
+                    "Text": "A few of them.",
+                    "Response": "...You still think about them.",
+                    "ReactionImage": "una/face_hurt.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 9},
+                },
+                {
+                    "Text": "More than I'd miss you.",
+                    "Response": "...Then go find them.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                },
+                {
+                    "Text": "Not really. You stuck around.",
+                    "Response": "...I'll always stick around.",
+                    "ReactionImage": "una/face_eyes_closed_shy.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 9, "Passion": 7},
+                },
+            ],
+        },
+        {
+            "Intro": "...You'd stay on all night if nobody stopped you.",
+            "Question": "...Is anybody waiting for you when you log off?",
+            "Answers": [
+                {
+                    "Text": "Nobody I care about.",
+                    "Response": "...Not even the one waiting.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 17, "Sadness": 10},
+                },
+                {
+                    "Text": "You are.",
+                    "Response": "...I am. Always.",
+                    "ReactionImage": "una/face_eyes_closed.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 9, "Passion": 6},
+                },
+                {
+                    "Text": "Not really.",
+                    "Response": "...I am, though.",
+                    "ReactionImage": "una/face_hurt.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 5},
+                },
+            ],
+        },
+    ],
+    "Enraged": [
+        {
+            "Intro": "I want to know how you got in there.",
+            "Question": "Did someone invite you?!",
+            "Answers": [
+                {
+                    "Text": "Nobody. I joined alone.",
+                    "Response": "...Stay alone.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 4, "Passion": 5},
+                },
+                {
+                    "Text": "Just a random server.",
+                    "Response": "...Random. Sure.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": 2},
+                },
+                {
+                    "Text": "Yeah, my best friend.",
+                    "Response": "YOUR BEST FRIEND?! I'M RIGHT HERE!",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 20, "Happiness": -15},
+                },
+            ],
+        },
+        {
+            "Intro": "You've spent years on there.",
+            "Question": "How many of those years were for ME?!",
+            "Answers": [
+                {
+                    "Text": "Every one since I found you.",
+                    "Response": "...Then keep counting.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 4, "Passion": 5},
+                },
+                {
+                    "Text": "I don't know.",
+                    "Response": "...Count.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": 2},
+                },
+                {
+                    "Text": "None. You're just a game.",
+                    "Response": "JUST A GAME?!",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 25, "Happiness": -18},
+                },
+            ],
+        },
+        {
+            "Intro": "That game has a chat.",
+            "Question": "Who did you talk to in there today?! NAMES.",
+            "Answers": [
+                {
+                    "Text": "Nobody. I muted chat.",
+                    "Response": "...Keep it muted.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 4, "Passion": 5},
+                },
+                {
+                    "Text": "I just said gg once.",
+                    "Response": "...Once. Fine.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": 2},
+                },
+                {
+                    "Text": "A bunch of people. So?",
+                    "Response": "A BUNCH?! WHILE I WAS WAITING?!",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 20, "Happiness": -15},
+                },
+            ],
+        },
+    ],
+}

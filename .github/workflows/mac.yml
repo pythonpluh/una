@@ -1,0 +1,20 @@
+name: mac
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install -r requirements.txt pyinstaller
+      - run: python tools/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Una.dmg
+          path: dist/Una.dmg

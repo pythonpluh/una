@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Una
+Comment=Una from DOGMA, on your desktop
+Exec=/opt/una/Una
+Icon=una
+Terminal=false
+Categories=Game;
+StartupNotify=false
+X-KDE-DBUS-Restricted-Interfaces=org.kde.KWin.ScreenShot2

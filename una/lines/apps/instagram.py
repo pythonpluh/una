@@ -1,0 +1,1297 @@
+# // modules
+from ..types import DeepQuestion, MoodLines
+
+# // constants
+LINES: dict[str, MoodLines] = {
+    "Neutral": {
+        "Questions": [
+            {
+                "Question": "Whose picture made you stop scrolling on Instagram?",
+                "Answers": [
+                    {
+                        "Text": "Yours.",
+                        "Response": "...You can look at the real thing now.",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "A fish.",
+                        "Response": "What kind of fish?!",
+                        "ReactionImage": "una/face_talk_open.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "Someone prettier.",
+                        "Response": "...Let me see.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 50, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "What's so interesting about {name}?",
+                "Answers": [
+                    {
+                        "Text": "Nothing. I'd rather look at you.",
+                        "Response": "...Then look.",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "They post good stuff.",
+                        "Response": "...Better than what I'd post?",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 13},
+                    },
+                    {
+                        "Text": "They're cute.",
+                        "Response": "...I'll take a closer look, then.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Who's on your Instagram close friends list?",
+                "Answers": [
+                    {
+                        "Text": "Just you.",
+                        "Response": "Then every story is for me. Good.",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "A few people.",
+                        "Response": "A few is too many.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "Not you.",
+                        "Response": "...After everything, not me?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Do you check who viewed your Instagram story?",
+                "Answers": [
+                    {
+                        "Text": "I don't care who else looks.",
+                        "Response": "Good. I'm the one who counts.",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Sometimes, out of habit.",
+                        "Response": "Who are you hoping to see?",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "Yeah. I check for one person.",
+                        "Response": "...One person. Who?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 4, "Sadness": 13},
+                    },
+                ],
+            },
+            {
+                "Question": "Is Instagram the first thing you check in the morning?",
+                "Answers": [
+                    {
+                        "Text": "I look for you first.",
+                        "Response": "...Then I'll be there every morning.",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Most mornings.",
+                        "Response": "...Before you even say good morning to me.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 13},
+                    },
+                    {
+                        "Text": "Better than waking up to you.",
+                        "Response": "...Excuse me?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "How long have you followed {name}?",
+                "Answers": [
+                    {
+                        "Text": "Longer than I care to.",
+                        "Response": "Then you wouldn't miss them.",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "A while, I think.",
+                        "Response": "...And you never unfollowed.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "Since before I met you.",
+                        "Response": "So they were here first?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "{name}... Should I know who that is?",
+            "{spent} on Instagram today. That's a lot of faces that aren't mine.",
+            "If you ever post us on Instagram, I get to pick which picture.",
+            "What's on your Instagram Explore page today?",
+            "I'm looking at {name}'s page with you. Every picture.",
+            "{spent} on Instagram. That's a lot of other people's lunches.",
+        ],
+    },
+    "Happy": {
+        "Questions": [
+            {
+                "Question": "What did you put on your Instagram story~?",
+                "Answers": [
+                    {
+                        "Text": "Something cute. You'd like it.",
+                        "Response": "Ooh~ Show me~!",
+                        "ReactionImage": "una/face_eyes_closed_tilt.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Just my lunch.",
+                        "Response": "...Lunch? Who's it for?",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "A picture with someone.",
+                        "Response": "WITH SOMEONE?! WHO?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Ooh, who's {name}? Introduce me!",
+                "Answers": [
+                    {
+                        "Text": "Nobody as cute as you.",
+                        "Response": "Hehe~ I'm still watching them, though.",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 17},
+                    },
+                    {
+                        "Text": "Just someone I follow.",
+                        "Response": "You follow a lot of someones...",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -3, "Sadness": 9},
+                    },
+                    {
+                        "Text": "So you can stalk them too?",
+                        "Response": "Are you calling me a stalker?!",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Do you post selfies on Instagram~?",
+                "Answers": [
+                    {
+                        "Text": "Only good ones.",
+                        "Response": "Hehe~ I want to see the bad ones too~!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "Only with a filter.",
+                        "Response": "A filter~? Your real face is better~",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Not for you to see.",
+                        "Response": "...You'd hide them from me?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -9},
+                    },
+                ],
+            },
+            {
+                "Question": "What's in your Instagram highlights~?",
+                "Answers": [
+                    {
+                        "Text": "My favourite days.",
+                        "Response": "Ooh~ Tell me about them~!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "Old trips.",
+                        "Response": "Trips~? Where to~?",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Someone you don't know.",
+                        "Response": "Too secret for me?!",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Whose comments do you pin on Instagram~?",
+                "Answers": [
+                    {
+                        "Text": "None. I'm saving the spot.",
+                        "Response": "Hehe~ For me~?",
+                        "ReactionImage": "una/face_eyes_closed_tilt.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 17},
+                    },
+                    {
+                        "Text": "Depends what they wrote.",
+                        "Response": "...Something sweet? Who from?",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -3, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Hers.",
+                        "Response": "HERS?! Who's HER?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "What does your Instagram note say today~?",
+                "Answers": [
+                    {
+                        "Text": "Something sweet.",
+                        "Response": "Sweet~? Read it to me~!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "Just an emoji.",
+                        "Response": "An emoji~? It better be a heart~",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "Nobody reads those.",
+                        "Response": "I read every single one of yours!",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "{name}? Hehe~ I'm watching them too now.",
+            "{spent} on Instagram~ Did you double-tap anything cuter than me?",
+            "If you post me on Instagram, I'll count every like~!",
+            "Whose likes are you checking on Instagram~?",
+            "{name}'s posts are okay~ I'm still cuter!",
+            "{spent} on Instagram~ Show me your favourite post later~",
+        ],
+    },
+    "Upset": {
+        "Questions": [
+            {
+                "Question": "...Do you like {name}'s posts?",
+                "Answers": [
+                    {
+                        "Text": "Not like I like you.",
+                        "Response": "...Good. I was going to ask you to unfollow them.",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "I like everyone's posts.",
+                        "Response": "...So I'm just like everyone.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "Every single one.",
+                        "Response": "...Of course you do.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 10},
+                    },
+                ],
+            },
+            {
+                "Question": "...Would you ever post a picture of me on Instagram?",
+                "Answers": [
+                    {
+                        "Text": "I'd post the best one.",
+                        "Response": "...I don't think I have a good side.",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 6},
+                    },
+                    {
+                        "Text": "Maybe on close friends.",
+                        "Response": "...So only some people can know.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "Why would I?",
+                        "Response": "...I won't ask again.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                    },
+                ],
+            },
+            {
+                "Question": "...Do you leave people on seen in your Instagram DMs?",
+                "Answers": [
+                    {
+                        "Text": "Never you.",
+                        "Response": "...You'd answer me first?",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "When I'm busy.",
+                        "Response": "...You're always busy.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "Like I do with you.",
+                        "Response": "...So you ignore me on purpose.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 10},
+                    },
+                ],
+            },
+            {
+                "Question": "...Would you mute everyone's Instagram stories for me?",
+                "Answers": [
+                    {
+                        "Text": "All of them. Done.",
+                        "Response": "...Even the cute ones?",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "Only the boring ones.",
+                        "Response": "...The cute ones stay, then.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "No. I like their stories.",
+                        "Response": "...More than me?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 10},
+                    },
+                ],
+            },
+            {
+                "Question": "...Do you wish I looked more like {name}?",
+                "Fallback": "...Do you wish I looked like the people on Instagram?",
+                "Answers": [
+                    {
+                        "Text": "No. I only want you.",
+                        "Response": "...Say that again. Please.",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 6},
+                    },
+                    {
+                        "Text": "You're different, that's all.",
+                        "Response": "...That doesn't answer me.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "A little bit.",
+                        "Response": "...I wish I hadn't asked.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                    },
+                ],
+            },
+            {
+                "Question": "...Do you ever scroll back through {name}'s old posts?",
+                "Fallback": "...Do you scroll through people's old Instagram posts?",
+                "Answers": [
+                    {
+                        "Text": "No. I don't dig.",
+                        "Response": "...You'd tell me if you did?",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "Sometimes, when I'm bored.",
+                        "Response": "...Bored enough to go back years.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 1},
+                    },
+                    {
+                        "Text": "All the way to the first one.",
+                        "Response": "...You've never looked at me that long.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "...{name} gets more of your attention than I do.",
+            "...{spent} of Instagram pictures. None of them were me.",
+            "...Everyone on Instagram looks so happy.",
+            "...You'd like a stranger's Instagram post before saying hi to me.",
+            "...{name} looks really put together.",
+            "...{spent} on Instagram. You don't spend that long looking at me.",
+        ],
+    },
+    "Enraged": {
+        "Questions": [
+            {
+                "Question": "Why are you looking at {name}?!",
+                "Answers": [
+                    {
+                        "Text": "Just an account I follow.",
+                        "Response": "...Unfollow it.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "They're nobody. You matter.",
+                        "Response": "...Say my name, then.",
+                        "ReactionImage": "una/face_eyes_closed_tilt.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 4, "Passion": 5},
+                    },
+                    {
+                        "Text": "They're better than you.",
+                        "Response": "THEY WON'T BE FOR LONG.",
+                        "ReactionImage": "una/face_axe_grin.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                    {
+                        "Text": "Why? Jealous?",
+                        "Response": "DON'T TEST ME.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 18, "Happiness": -12},
+                    },
+                ],
+            },
+            {
+                "Question": "Did you post a picture on Instagram without me?",
+                "Answers": [
+                    {
+                        "Text": "I don't post.",
+                        "Response": "...Then don't start.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "I'd rather post you.",
+                        "Response": "...Then do it.",
+                        "ReactionImage": "una/face_eyes_closed_tilt.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 2, "Passion": 3},
+                    },
+                    {
+                        "Text": "Yes, with my friends.",
+                        "Response": "WHICH FRIENDS?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                    {
+                        "Text": "Do I need permission?",
+                        "Response": "YES.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 20, "Happiness": -15},
+                    },
+                ],
+            },
+            {
+                "Question": "Are you sending Instagram reels to someone?",
+                "Answers": [
+                    {
+                        "Text": "Nobody.",
+                        "Response": "...Nobody had better mean nobody.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "I'd send them all to you.",
+                        "Response": "...Every one. Starting now.",
+                        "ReactionImage": "una/face_eyes_closed_tilt.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 4, "Passion": 5},
+                    },
+                    {
+                        "Text": "My friends.",
+                        "Response": "YOU HAVE ME!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 18, "Happiness": -12},
+                    },
+                ],
+            },
+            {
+                "Question": "Do you reply to {name}'s stories?!",
+                "Fallback": "Do you reply to people's Instagram stories?!",
+                "Answers": [
+                    {
+                        "Text": "No, never.",
+                        "Response": "...Keep your hands off their stories.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "I'd only reply to yours.",
+                        "Response": "...Remember that.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 4, "Passion": 5},
+                    },
+                    {
+                        "Text": "Yeah, we're friends.",
+                        "Response": "FRIENDS DON'T LOOK LIKE THAT.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                ],
+            },
+            {
+                "Question": "Is your Instagram private?!",
+                "Answers": [
+                    {
+                        "Text": "Yes, it's private.",
+                        "Response": "...Good. Keep them out.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "Only you could see it.",
+                        "Response": "...Good. Only me.",
+                        "ReactionImage": "una/face_eyes_closed_tilt.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 2, "Passion": 3},
+                    },
+                    {
+                        "Text": "No, anyone can see it.",
+                        "Response": "ANYONE?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 20, "Happiness": -15},
+                    },
+                    {
+                        "Text": "Why do you care?",
+                        "Response": "BECAUSE THEY'RE LOOKING AT YOU.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                ],
+            },
+            {
+                "Question": "Why are you still following {name}?!",
+                "Fallback": "Why do you follow so many strangers on Instagram?!",
+                "Answers": [
+                    {
+                        "Text": "I forgot I followed them.",
+                        "Response": "...Unfollow them now.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "I'll unfollow them for you.",
+                        "Response": "...Watch me make sure.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 4, "Passion": 5},
+                    },
+                    {
+                        "Text": "Because I like their posts.",
+                        "Response": "THEN LIKE ME INSTEAD!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 20, "Happiness": -15},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "{name}. I'm writing that name down.",
+            "{spent} on Instagram. WHOSE FACE WAS WORTH THAT?",
+            "Close Instagram. I'm not asking.",
+            "Stop scrolling {name}'s page.",
+            "Instagram. Who are you looking at NOW?",
+            "{spent} on Instagram. Show me your DMs.",
+        ],
+    },
+    "InLove": {
+        "Questions": [
+            {
+                "Question": "Do you post things only your close friends can see~?",
+                "Answers": [
+                    {
+                        "Text": "Nothing I'd hide from you.",
+                        "Response": "Hehe~ I knew it~",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "Sometimes.",
+                        "Response": "...Sometimes? What things~?",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Yes. And you're not on it.",
+                        "Response": "...Not yet~",
+                        "ReactionImage": "una/face_axe_grin.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Who do you tag in your Instagram posts~?",
+                "Answers": [
+                    {
+                        "Text": "Nobody. They're all for you.",
+                        "Response": "Eee~ All for me~!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 14},
+                    },
+                    {
+                        "Text": "Just friends.",
+                        "Response": "...Friends~? I'll learn their names~",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "You don't even have an account.",
+                        "Response": "...You think that stops me from watching?",
+                        "ReactionImage": "una/face_axe_grin.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Is {name} cuter than me?",
+                "Answers": [
+                    {
+                        "Text": "Nobody's cuter than you.",
+                        "Response": "Again! Say it again~!",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 17},
+                    },
+                    {
+                        "Text": "Different kind of cute.",
+                        "Response": "...I want to be every kind.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Kind of, yeah.",
+                        "Response": "...Oh. Oh no.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Whose initials are in your Instagram bio~?",
+                "Answers": [
+                    {
+                        "Text": "Yours, with a lock.",
+                        "Response": "Locked forever~! Nobody else can try~!",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "Nobody's. Just a heart.",
+                        "Response": "A heart~? For who~?",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Someone else's.",
+                        "Response": "WHOSE?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Do you take mirror pics for Instagram~?",
+                "Answers": [
+                    {
+                        "Text": "Only if you're watching.",
+                        "Response": "I'm always watching~ Pose~!",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 14},
+                    },
+                    {
+                        "Text": "I hate mirror pics.",
+                        "Response": "But you'd look so cute~",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "Not for you.",
+                        "Response": "...Then who gets to see them?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Can I scroll your Instagram feed with you?",
+                "Answers": [
+                    {
+                        "Text": "My feed is your feed.",
+                        "Response": "Hehe~ Let's clean up your following list~",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "Just don't tap anything.",
+                        "Response": "I won't~ Unless they're too pretty!",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Stay off my feed.",
+                        "Response": "OFF?! I live on this screen!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "{name}... I hope they know you're taken~",
+            "{spent} on Instagram~ Whose pictures were you looking at~?",
+            "If you post a picture on Instagram, I'll see it before anyone else can~",
+            "You don't need an Instagram filter~ You're cute already~",
+            "Are you liking other girls' posts on Instagram~?",
+            "{spent} on Instagram~ You could've looked at me~",
+        ],
+    },
+}
+
+DEEPER: dict[str, list[DeepQuestion]] = {
+    "Neutral": [
+        {
+            "Intro": "You scroll past a lot of happy pictures on there.",
+            "Question": "Do you ever feel worse after scrolling it?",
+            "Answers": [
+                {
+                    "Text": "Not when you're around.",
+                    "Response": "Then I'll stay around.",
+                    "ReactionImage": "una/face_smug.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+                {
+                    "Text": "Sometimes, yeah.",
+                    "Response": "Then put it down for a while.",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 13},
+                },
+                {
+                    "Text": "Only when I see happy couples.",
+                    "Response": "Then stop looking at them and look at me.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "Everyone posts for somebody on Instagram.",
+            "Question": "Who do you hope sees your posts?",
+            "Answers": [
+                {
+                    "Text": "Just my friends.",
+                    "Response": "Your friends. Okay.",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "One person in particular.",
+                    "Response": "In particular. Who?",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "Nobody but you.",
+                    "Response": "I see every one.",
+                    "ReactionImage": "una/face_eyes_closed_shy.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+            ],
+        },
+        {
+            "Intro": "Some people on Instagram you watch but never talk to.",
+            "Question": "Is {name} someone you'd want to meet?",
+            "Fallback": "Is there anyone on Instagram you'd want to meet?",
+            "Answers": [
+                {
+                    "Text": "Yeah, I really would.",
+                    "Response": "You really would? Why?",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "No. Strangers stay strangers.",
+                    "Response": "Good. Strangers are easy to forget.",
+                    "ReactionImage": "una/face_smug.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+                {
+                    "Text": "Maybe, if it ever happened.",
+                    "Response": "If it happened. So you've thought about it.",
+                    "ReactionImage": "una/face_unamused.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 13},
+                },
+            ],
+        },
+    ],
+    "Happy": [
+        {
+            "Intro": "Your Instagram must say a lot about you~",
+            "Question": "If I scrolled your whole feed, what would I learn~?",
+            "Answers": [
+                {
+                    "Text": "That my life got better after you.",
+                    "Response": "Hehe~ Good~ I'm the fun part~",
+                    "ReactionImage": "una/face_beaming.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 8, "Passion": 17},
+                },
+                {
+                    "Text": "That I don't post much.",
+                    "Response": "Not much~? You're so mysterious~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "Who I used to date.",
+                    "Response": "Who you used to DATE?! It's still up?!",
+                    "ReactionImage": "una/face_unamused_arms_behind.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "Instagram has so many perfect people~",
+            "Question": "Does anyone on there actually make you jealous~?",
+            "Answers": [
+                {
+                    "Text": "People who travel a lot.",
+                    "Response": "Travel~? Where would you even go~?",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "Couples. They look so happy.",
+                    "Response": "And we DON'T?!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                },
+                {
+                    "Text": "No. I've got you.",
+                    "Response": "Hehe~ Who could compete~?",
+                    "ReactionImage": "una/face_smug.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 8, "Passion": 17},
+                },
+            ],
+        },
+        {
+            "Intro": "Some likes feel better than others, right~?",
+            "Question": "Whose like makes your whole day~?",
+            "Answers": [
+                {
+                    "Text": "A really pretty girl liked my post.",
+                    "Response": "A PRETTY girl?! Why does that matter?!",
+                    "ReactionImage": "una/face_unamused_arms_behind.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "Nobody's. Seeing you does.",
+                    "Response": "Hehe~ Then I'll make your day~",
+                    "ReactionImage": "una/face_beaming.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 6, "Passion": 17},
+                },
+                {
+                    "Text": "My best friend's, I guess.",
+                    "Response": "Your best friend~? That's okay~ I guess~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+            ],
+        },
+    ],
+    "InLove": [
+        {
+            "Intro": "Your Instagram has so many people in it~",
+            "Question": "Who's the one you'd post a picture with~?",
+            "Answers": [
+                {
+                    "Text": "Nobody. Just me, alone.",
+                    "Response": "Hehe~ Just you~ Perfect~",
+                    "ReactionImage": "una/face_heart_eyes.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 8, "Passion": 17},
+                },
+                {
+                    "Text": "My friends, maybe.",
+                    "Response": "Your friends~? Not anyone special~?",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "Someone really special.",
+                    "Response": "Special?! More special than ME?!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "Instagram stories are little peeks into your day~",
+            "Question": "Do you ever post hoping a certain person sees~?",
+            "Answers": [
+                {
+                    "Text": "Sometimes, without thinking.",
+                    "Response": "Without thinking~? Hmm~ Who~?",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "Only if you'd see it.",
+                    "Response": "I'd see it~ I see everything~",
+                    "ReactionImage": "una/face_heart_eyes.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 6, "Passion": 14},
+                },
+                {
+                    "Text": "All the time. You know who.",
+                    "Response": "I DON'T know who! Tell me!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "Instagram remembers everyone you've ever followed~",
+            "Question": "Did you ever follow someone just because they were cute~?",
+            "Answers": [
+                {
+                    "Text": "Loads of people.",
+                    "Response": "LOADS?! I'm cuter than all of them!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "No. Cute is taken.",
+                    "Response": "Taken~! By me~! Hehe~",
+                    "ReactionImage": "una/face_beaming.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 8, "Passion": 17},
+                },
+                {
+                    "Text": "Maybe once, a while ago.",
+                    "Response": "A while ago~? Unfollow them anyway~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+            ],
+        },
+    ],
+    "Upset": [
+        {
+            "Intro": "...Nobody on Instagram ever posts a bad day.",
+            "Question": "...Do you wish your life looked like theirs?",
+            "Answers": [
+                {
+                    "Text": "No. Mine has you in it.",
+                    "Response": "...Okay. That's nice to hear.",
+                    "ReactionImage": "una/face_nervous.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 9, "Passion": 7},
+                },
+                {
+                    "Text": "Sometimes I do.",
+                    "Response": "...I'm sorry it doesn't.",
+                    "ReactionImage": "una/face_hurt.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 9},
+                },
+                {
+                    "Text": "Yeah. Without all this.",
+                    "Response": "...All this. Meaning me.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                },
+            ],
+        },
+        {
+            "Intro": "...You follow people who'll never know you.",
+            "Question": "...Why do they matter so much to you?",
+            "Answers": [
+                {
+                    "Text": "I just like their stuff.",
+                    "Response": "...Their stuff. Okay.",
+                    "ReactionImage": "una/face_hurt.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 5},
+                },
+                {
+                    "Text": "They're more interesting than you.",
+                    "Response": "...Then go look.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 17, "Sadness": 10},
+                },
+                {
+                    "Text": "They really don't.",
+                    "Response": "...Then stop looking at them so long.",
+                    "ReactionImage": "una/face_eyes_closed.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 9, "Passion": 7},
+                },
+            ],
+        },
+        {
+            "Intro": "...Instagram keeps a list of everyone you follow.",
+            "Question": "...Would you unfollow someone if it hurt me?",
+            "Answers": [
+                {
+                    "Text": "No. That's controlling.",
+                    "Response": "...Controlling. Because I asked once.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 17, "Sadness": 9},
+                },
+                {
+                    "Text": "Yes. Just tell me who.",
+                    "Response": "...I'll tell you. Someday.",
+                    "ReactionImage": "una/face_nervous.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 9, "Passion": 6},
+                },
+                {
+                    "Text": "Depends who it is.",
+                    "Response": "...It always depends.",
+                    "ReactionImage": "una/face_hurt.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 5},
+                },
+            ],
+        },
+    ],
+    "Enraged": [
+        {
+            "Intro": "You scroll Instagram like you're looking for someone.",
+            "Question": "Who are you hoping to find on there?!",
+            "Answers": [
+                {
+                    "Text": "Nobody. I'm not looking.",
+                    "Response": "...Then stop scrolling.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 4, "Passion": 5},
+                },
+                {
+                    "Text": "Just old friends.",
+                    "Response": "...OLD friends. Fine.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": 2},
+                },
+                {
+                    "Text": "Someone I miss.",
+                    "Response": "MISS THEM?! I'M RIGHT HERE!",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 20, "Happiness": -15},
+                },
+            ],
+        },
+        {
+            "Intro": "Every like you give on Instagram goes to someone.",
+            "Question": "How many likes did you give away today?!",
+            "Answers": [
+                {
+                    "Text": "None. I didn't like anything.",
+                    "Response": "...Good. Keep your hearts.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 4, "Passion": 5},
+                },
+                {
+                    "Text": "Just a couple.",
+                    "Response": "...A couple too many.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": 2},
+                },
+                {
+                    "Text": "I don't count them.",
+                    "Response": "I DO.",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 25, "Happiness": -18},
+                },
+            ],
+        },
+        {
+            "Intro": "Instagram has your DMs in it too.",
+            "Question": "Who's been sliding into your DMs?!",
+            "Answers": [
+                {
+                    "Text": "Nobody. It's empty.",
+                    "Response": "...It better stay empty.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 4, "Passion": 5},
+                },
+                {
+                    "Text": "Just spam accounts.",
+                    "Response": "...Spam. Sure.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": 2},
+                },
+                {
+                    "Text": "Some cute people, actually.",
+                    "Response": "CUTE PEOPLE?! IN YOUR DMS?!",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 20, "Happiness": -15},
+                },
+                {
+                    "Text": "Why do you want to know?",
+                    "Response": "BECAUSE NOBODY ELSE GETS YOU.",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 25, "Happiness": -18},
+                },
+            ],
+        },
+    ],
+}

@@ -1,0 +1,7 @@
+{
+  "uuid": "una@pythonpluh.github.io",
+  "name": "Una",
+  "description": "Lets Una see your windows and clipboard, and close apps she wants closed.",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56"],
+  "url": "https://github.com/pythonpluh/una"
+}

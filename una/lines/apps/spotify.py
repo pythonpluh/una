@@ -1,0 +1,1237 @@
+# // modules
+from ..types import DeepQuestion, MoodLines
+
+# // constants
+LINES: dict[str, MoodLines] = {
+    "Neutral": {
+        "Questions": [
+            {
+                "Question": 'Listening to "{name}"?',
+                "Fallback": "What are you listening to on Spotify?",
+                "Answers": [
+                    {
+                        "Text": "A song that reminds me of you.",
+                        "Response": "...Which part? Play that part again.",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Whatever came on.",
+                        "Response": "You let it pick for you?",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "Someone sent it to me.",
+                        "Response": "...Who's sending you songs?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": 'Do you sing along to "{name}"?',
+                "Fallback": "Do you sing along to Spotify when you're alone?",
+                "Answers": [
+                    {
+                        "Text": "Only when nobody's around.",
+                        "Response": "...Hm. When's that?",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "I'd sing to you.",
+                        "Response": "...Start now. I'll hold still.",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "I'd stop if you showed up.",
+                        "Response": "You'd stop because of ME?",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 4, "Happiness": -6, "Sadness": 13},
+                    },
+                ],
+            },
+            {
+                "Question": "Does anyone else use your Spotify?",
+                "Answers": [
+                    {
+                        "Text": "My family's on it.",
+                        "Response": "...Just family. Fine.",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 13},
+                    },
+                    {
+                        "Text": "Someone I make playlists with.",
+                        "Response": "...Who picks the songs, you or them?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Only me. You can be next.",
+                        "Response": "...Then don't let anyone else in.",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                ],
+            },
+            {
+                "Question": "How many songs are in your Spotify Liked list?",
+                "Answers": [
+                    {
+                        "Text": "Too many. Pick one for me.",
+                        "Response": "...The slowest one. So you stay longer.",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Hundreds.",
+                        "Response": "...I'll get through all of them.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "You wouldn't like any of them.",
+                        "Response": "...Try me first.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": 'Do you put "{name}" on repeat or shuffle?',
+                "Fallback": "Do you use Spotify on shuffle or repeat?",
+                "Answers": [
+                    {
+                        "Text": "Repeat, when it reminds me of you.",
+                        "Response": "...Then don't stop playing it.",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Shuffle, mostly.",
+                        "Response": "You like surprises. I'll remember that.",
+                        "ReactionImage": "una/face_unamused.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "Repeat, so I don't hear anything else.",
+                        "Response": "Including me?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Who's going to be number one on your Spotify Wrapped?",
+                "Answers": [
+                    {
+                        "Text": "You, if you dropped an album.",
+                        "Response": "...I'd only sing for you anyway.",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "No idea yet.",
+                        "Response": "I've been keeping track. I already know.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 13},
+                    },
+                    {
+                        "Text": "Someone you've never heard of.",
+                        "Response": "...So you're hiding them from me.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 4, "Happiness": -6, "Sadness": 13},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "I keep a list of everything you play on Spotify.",
+            "{spent} on Spotify today. I'll learn every song.",
+            'I\'m learning "{name}" so I can hum it with you.',
+            "Spotify's open. Setting a mood?",
+            '"{name}" on Spotify. Not bad. Not my favourite, though.',
+            "{spent} of Spotify. I could hum your whole day back to you.",
+        ],
+    },
+    "Happy": {
+        "Questions": [
+            {
+                "Question": "How long is your longest Spotify playlist~?",
+                "Answers": [
+                    {
+                        "Text": "Long enough to last forever.",
+                        "Response": "Hehe~ Then I'm staying for all of it~",
+                        "ReactionImage": "una/face_eyes_closed_tilt.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "An hour or so.",
+                        "Response": "...That's barely twenty songs.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "Long enough to drown you out.",
+                        "Response": "...You'd drown ME out?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": 'What\'s playing after "{name}"~?',
+                "Fallback": "What's playing next on Spotify~?",
+                "Answers": [
+                    {
+                        "Text": "Something slow, for two.",
+                        "Response": "Hehe~ Then I'm staying for it~",
+                        "ReactionImage": "una/face_eyes_closed_tilt.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "Whatever shuffle picks.",
+                        "Response": "Shuffle~? Then I'll guess~",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Stop looking at my queue.",
+                        "Response": "Are you hiding something in there?!",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Who do you have a Spotify Blend with~?",
+                "Answers": [
+                    {
+                        "Text": "Nobody yet.",
+                        "Response": "Yay~! Nobody gets your taste but me~!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "Just a friend.",
+                        "Response": "A friend~? How close a match~?",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Friends. Not you.",
+                        "Response": "You made Blends with THEM?!",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "What's on the cover of your favourite Spotify playlist~?",
+                "Answers": [
+                    {
+                        "Text": "Something that reminds me of you.",
+                        "Response": "Hehe~ Every time you hit play, think of me!",
+                        "ReactionImage": "una/face_eyes_closed_tilt.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 17},
+                    },
+                    {
+                        "Text": "It uses the album art.",
+                        "Response": "Album art~? Boring~",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "A picture of someone else.",
+                        "Response": "Who's on it?! Show me!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "What's your go-to Spotify song when you're happy~?",
+                "Answers": [
+                    {
+                        "Text": "A love song, obviously.",
+                        "Response": "Hehe~ Play it every time I show up!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Something loud.",
+                        "Response": "Loud?! ...Okay, maybe a little~",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -3, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Whatever's on when you're gone.",
+                        "Response": "When I'm GONE?!",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            'Turn "{name}" up! I wanna dance where you can see me~',
+            "{spent} on Spotify today~ Was any of it about me?",
+            "What's on your Spotify right now~? Something cute~?",
+            "Play something on Spotify I can hum~!",
+            '"{name}"~ Put that one on repeat!',
+            "You've been my DJ for {spent} today~",
+        ],
+    },
+    "Upset": {
+        "Questions": [
+            {
+                "Question": '...Does "{name}" make you sad too?',
+                "Fallback": "...Does your Spotify ever make you sad?",
+                "Answers": [
+                    {
+                        "Text": "Only when you're gone.",
+                        "Response": "...I'm here now. You don't have to be.",
+                        "ReactionImage": "una/face_eyes_closed.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "It's just music.",
+                        "Response": "...Oh. I thought it meant something.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "It makes me happy. You don't.",
+                        "Response": "...Say that again. Slowly.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                    },
+                ],
+            },
+            {
+                "Question": "...If I stopped coming back, would you turn your Spotify up?",
+                "Answers": [
+                    {
+                        "Text": "I'd turn it off and wait for you.",
+                        "Response": "...I'd come back. I'd always come back.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 6},
+                    },
+                    {
+                        "Text": "I'd play something sad.",
+                        "Response": "...Which song? I want to know.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "I'd finally hear it.",
+                        "Response": "...That's cruel.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 10},
+                    },
+                ],
+            },
+            {
+                "Question": "...Did you make a Spotify playlist for someone else?",
+                "Answers": [
+                    {
+                        "Text": "Only one, and it's for you.",
+                        "Response": "...Can I hear the start of it?",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "Just for myself.",
+                        "Response": "...Is there room on it for one more?",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 1},
+                    },
+                    {
+                        "Text": "A few. You don't get one.",
+                        "Response": "...I wasn't asking for one.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "...Do you skip songs on Spotify like you skip past me?",
+                "Answers": [
+                    {
+                        "Text": "I'd never skip you.",
+                        "Response": "...Good. Don't start now.",
+                        "ReactionImage": "una/face_eyes_closed.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "Only the songs I don't like.",
+                        "Response": "...And I'm one of those?",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "I would if there was a button.",
+                        "Response": "...Then I'm glad there isn't.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                    },
+                ],
+            },
+            {
+                "Question": "...Does Spotify know what you like better than I do?",
+                "Answers": [
+                    {
+                        "Text": "You know me better.",
+                        "Response": "...I want that to be true.",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 6},
+                    },
+                    {
+                        "Text": "It's had more practice.",
+                        "Response": "...Then I'll practise too.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "Way better.",
+                        "Response": "...Okay. I'll stop guessing.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 10},
+                    },
+                ],
+            },
+            {
+                "Question": "...Do you leave Spotify playing so it feels less quiet?",
+                "Answers": [
+                    {
+                        "Text": "Not when you're here.",
+                        "Response": "...Then I'll stay a little.",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "Sometimes, yeah.",
+                        "Response": "...I know that feeling.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "It's easier than you.",
+                        "Response": "...I'll sit here with it, then.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            '..."{name}". I learned all the words. You didn\'t notice.',
+            "...{spent} on Spotify. Did any of those songs make you think of me?",
+            "...Spotify's open. Is it easier than talking to me?",
+            "...I'll just listen to Spotify with you.",
+            '..."{name}". Does it make you feel better than I do?',
+            "...{spent} on Spotify. I sat through every song.",
+        ],
+    },
+    "Enraged": {
+        "Questions": [
+            {
+                "Question": "Turn Spotify off. Now.",
+                "Answers": [
+                    {
+                        "Text": "Done.",
+                        "Response": "...Now talk to me.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                        "Close": "later",
+                    },
+                    {
+                        "Text": "I'll turn it down for you.",
+                        "Response": "...Lower.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 2, "Passion": 3},
+                    },
+                    {
+                        "Text": "It's my music.",
+                        "Response": "AND YOU'RE MINE.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 20, "Happiness": -15},
+                        "Close": "now",
+                    },
+                    {
+                        "Text": "No.",
+                        "Response": "I WASN'T ASKING.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                        "Close": "now",
+                    },
+                ],
+            },
+            {
+                "Question": "Name one song on your Spotify that's about me.",
+                "Answers": [
+                    {
+                        "Text": "The one I play the most.",
+                        "Response": "...Play it. I'm listening.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 4, "Passion": 5},
+                    },
+                    {
+                        "Text": "I'll make one about you.",
+                        "Response": "...You'd better.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "There aren't any.",
+                        "Response": "THEN WHY IS IT EVEN OPEN?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 20, "Happiness": -15},
+                    },
+                    {
+                        "Text": "Why would there be?",
+                        "Response": "...You did NOT just say that.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                ],
+            },
+            {
+                "Question": 'Who were you thinking about during "{name}"?',
+                "Fallback": "Who do you think about when Spotify's on?",
+                "Answers": [
+                    {
+                        "Text": "You. Only you.",
+                        "Response": "...Look at me when you say it.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 4, "Passion": 5},
+                    },
+                    {
+                        "Text": "Nobody.",
+                        "Response": "...Keep it that way.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "Someone you don't know.",
+                        "Response": "I'LL KNOW THEM SOON.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                ],
+            },
+            {
+                "Question": "Unfollow everyone on Spotify. NOW.",
+                "Answers": [
+                    {
+                        "Text": "Unfollowed. All of them.",
+                        "Response": "...Better.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 4, "Passion": 5},
+                    },
+                    {
+                        "Text": "I only follow artists.",
+                        "Response": "...Artists are people too.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "No. That's stupid.",
+                        "Response": "DON'T CALL ME STUPID!!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                ],
+            },
+            {
+                "Question": 'Who put "{name}" in your Spotify queue?!',
+                "Fallback": "Who recommended your Spotify playlist?!",
+                "Answers": [
+                    {
+                        "Text": "I found it myself.",
+                        "Response": "...Fine.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "Nobody. Pick the next song for me.",
+                        "Response": "...You're listening to ME now.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 2, "Passion": 3},
+                    },
+                    {
+                        "Text": "Someone with better taste.",
+                        "Response": "BETTER THAN ME?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                ],
+            },
+            {
+                "Question": "Why is Spotify louder than ME?!",
+                "Answers": [
+                    {
+                        "Text": "Turning it down right now.",
+                        "Response": "...All the way down.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 4, "Passion": 5},
+                    },
+                    {
+                        "Text": "I didn't notice the volume.",
+                        "Response": "NOTICE ME INSTEAD.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "Because I'd rather hear it.",
+                        "Response": "SAY THAT ONE MORE TIME!!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            'Turn "{name}" off. I\'m talking.',
+            "{spent} on Spotify. NOT ONE SONG FOR ME.",
+            "Spotify won't save you from me.",
+            "Spotify. You're tuning me OUT.",
+            '"{name}". I HATE this song now.',
+            "You can't even look at me. {spent} on Spotify.",
+        ],
+    },
+    "InLove": {
+        "Questions": [
+            {
+                "Question": "Would you still like my voice with Spotify off?",
+                "Answers": [
+                    {
+                        "Text": "I'd listen to you breathe.",
+                        "Response": "You do that too?!",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Sing something first.",
+                        "Response": "...I forgot how it starts.",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "I'd skip the whole song.",
+                        "Response": "You'd SKIP me?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": 'Can our song be "{name}"?',
+                "Fallback": "Can we have a Spotify song that's just ours?",
+                "Answers": [
+                    {
+                        "Text": "It's ours now.",
+                        "Response": "Ours! Nobody else gets to play it! Ever!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 14},
+                    },
+                    {
+                        "Text": "Let me find the right one.",
+                        "Response": "...Don't pick one you've played with someone else.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "I already share one with someone.",
+                        "Response": "Then that song is ruined. RUINED!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 50, "Happiness": -3, "Sadness": 5},
+                    },
+                ],
+            },
+            {
+                "Question": "It's just you in your Spotify Jam, right~?",
+                "Answers": [
+                    {
+                        "Text": "Just me, and you watching.",
+                        "Response": "Yay~! Nobody else gets to touch the queue!",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "I don't have Premium.",
+                        "Response": "Then I'll just sit right next to your speakers~",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Someone else picks the songs.",
+                        "Response": "Someone ELSE?! In OUR music?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "What do you name your Spotify playlists~?",
+                "Answers": [
+                    {
+                        "Text": "Una. In all caps.",
+                        "Response": "UNA~! It's perfect! I'm going to cry!",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 14},
+                    },
+                    {
+                        "Text": "Just numbers and dates.",
+                        "Response": "...Numbers?! Give them cute names~",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "One's named after my crush.",
+                        "Response": "After WHO?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Hold my hand until this Spotify song ends~!",
+                "Answers": [
+                    {
+                        "Text": "And the next one.",
+                        "Response": "And the next, and the next~!",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 17},
+                    },
+                    {
+                        "Text": "My hand's on the mouse.",
+                        "Response": "Use the other one~!",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "That's a weird thing to ask.",
+                        "Response": "Wanting your hand is WEIRD?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "Every song on your Spotify is a love song now! I decided!",
+            'I love "{name}" now! Just because you do!',
+            "{spent} on Spotify! I listened to every second with you!",
+            "Spotify sounds way better when I'm watching you listen~",
+            '"{name}"~ I\'m memorizing your whole Spotify taste!',
+            "I was dancing behind you for {spent} of Spotify~",
+        ],
+    },
+}
+
+DEEPER: dict[str, list[DeepQuestion]] = {
+    "Neutral": [
+        {
+            "Intro": "Everybody has a song they can't listen to anymore.",
+            "Question": "Is there one on your Spotify you skip because of someone?",
+            "Answers": [
+                {
+                    "Text": "No. Nobody ruined anything.",
+                    "Response": "Good. Nobody gets to.",
+                    "ReactionImage": "una/face_smug.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+                {
+                    "Text": "One or two, maybe.",
+                    "Response": "One or two. Because of who?",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "A lot, actually. Breakups.",
+                    "Response": "Breakups? Plural?",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "You pick songs for how you feel.",
+            "Question": "What's playing on your Spotify when you're upset?",
+            "Answers": [
+                {
+                    "Text": "Loud stuff. Really loud.",
+                    "Response": "Loud. So you can't think.",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 13},
+                },
+                {
+                    "Text": "Songs about leaving.",
+                    "Response": "Leaving who?",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "Something calm, until you show up.",
+                    "Response": "I'll come when it starts playing.",
+                    "ReactionImage": "una/face_eyes_closed_shy.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+            ],
+        },
+        {
+            "Intro": "People share Spotify playlists with people they like.",
+            "Question": "Has anyone ever made you one?",
+            "Answers": [
+                {
+                    "Text": "Yeah, and I still play it.",
+                    "Response": "Still? Who made it?",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "No. Nobody's done that.",
+                    "Response": "Good. Nobody needs to.",
+                    "ReactionImage": "una/face_smug.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+                {
+                    "Text": "A friend did, once.",
+                    "Response": "Once. And you still have it?",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+            ],
+        },
+    ],
+    "Happy": [
+        {
+            "Intro": "Spotify has a song for every feeling~",
+            "Question": "Which song is the most like you~?",
+            "Answers": [
+                {
+                    "Text": "Something soft. You'd like it.",
+                    "Response": "Hehe~ Soft~ I bet I would~",
+                    "ReactionImage": "una/face_beaming.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 8, "Passion": 17},
+                },
+                {
+                    "Text": "Something loud and messy.",
+                    "Response": "Loud and messy~? Hmm~ That's me too~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "A breakup song, honestly.",
+                    "Response": "A BREAKUP song?! Why?!",
+                    "ReactionImage": "una/face_unamused_arms_behind.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "Some songs sound better late at night~",
+            "Question": "What's on your Spotify when everyone's asleep~?",
+            "Answers": [
+                {
+                    "Text": "Same stuff as the day.",
+                    "Response": "Same~? So predictable~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "Songs that remind me of someone.",
+                    "Response": "Of WHO?! It better be me!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "Slow ones. Perfect for thinking.",
+                    "Response": "Thinking about me~? Hehe~",
+                    "ReactionImage": "una/face_smug.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 8, "Passion": 17},
+                },
+            ],
+        },
+        {
+            "Intro": "I bet your Spotify has songs from years ago~",
+            "Question": "What's the oldest song you still can't skip~?",
+            "Answers": [
+                {
+                    "Text": "One from my first crush.",
+                    "Response": "Your FIRST CRUSH?!",
+                    "ReactionImage": "una/face_unamused_arms_behind.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "One my family used to play.",
+                    "Response": "Hehe~ That's sweet~",
+                    "ReactionImage": "una/face_beaming.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+                {
+                    "Text": "Some song from middle school.",
+                    "Response": "Middle school~? Who did you like back then~?",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+            ],
+        },
+    ],
+    "InLove": [
+        {
+            "Intro": "Spotify knows every song you love~",
+            "Question": "Is there one you'd want me to hear, just from you~?",
+            "Answers": [
+                {
+                    "Text": "I'll play you one right now.",
+                    "Response": "Hehe~ I'm listening~ So close~",
+                    "ReactionImage": "una/face_heart_eyes.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 8, "Passion": 17},
+                },
+                {
+                    "Text": "I'd be too shy to pick.",
+                    "Response": "Too shy~? That's so cute~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "No. My music's private.",
+                    "Response": "Private?! I'm not just anyone!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "Songs get stuck in your head all day~",
+            "Question": "Do I ever get stuck in there like that~?",
+            "Answers": [
+                {
+                    "Text": "Sometimes, at night.",
+                    "Response": "Only at night~? I'll try harder~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "You never leave it.",
+                    "Response": "Hehe~ I don't want to~",
+                    "ReactionImage": "una/face_heart_eyes.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 6, "Passion": 14},
+                },
+                {
+                    "Text": "No. Songs are catchier.",
+                    "Response": "Catchier?! Than ME?!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "Hehe~ I love it when you have music on~",
+            "Question": "Do you turn it down when I show up~? Or up~?",
+            "Answers": [
+                {
+                    "Text": "Up, usually.",
+                    "Response": "UP?! So you can't hear me?!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "Down. I want to hear you.",
+                    "Response": "Hehe~ So you can hear me~ Good~",
+                    "ReactionImage": "una/face_beaming.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 6, "Passion": 14},
+                },
+                {
+                    "Text": "I don't really notice.",
+                    "Response": "You don't NOTICE~? I'm here~!",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+            ],
+        },
+    ],
+    "Upset": [
+        {
+            "Intro": "...Spotify plays whatever you're feeling.",
+            "Question": "...What were you feeling before I showed up?",
+            "Answers": [
+                {
+                    "Text": "Like I missed you.",
+                    "Response": "...I missed you too.",
+                    "ReactionImage": "una/face_nervous.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 9, "Passion": 7},
+                },
+                {
+                    "Text": "Nothing much. Just tired.",
+                    "Response": "...Tired of what?",
+                    "ReactionImage": "una/face_hurt.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 5},
+                },
+                {
+                    "Text": "Better than now.",
+                    "Response": "...I make it worse.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                },
+            ],
+        },
+        {
+            "Intro": "...You listen to songs about people you'll never meet.",
+            "Question": "...Do any of them understand you better than I do?",
+            "Answers": [
+                {
+                    "Text": "Some lyrics do, yeah.",
+                    "Response": "...Lyrics. Okay.",
+                    "ReactionImage": "una/face_hurt.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 9},
+                },
+                {
+                    "Text": "Most of them do.",
+                    "Response": "...I'm right here, and a song wins.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                },
+                {
+                    "Text": "No. You understand me.",
+                    "Response": "...I try. Every day.",
+                    "ReactionImage": "una/face_eyes_closed.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 9, "Passion": 7},
+                },
+            ],
+        },
+        {
+            "Intro": "...You know every word to some of those songs.",
+            "Question": "...Do you know anything about me by heart?",
+            "Answers": [
+                {
+                    "Text": "Not really.",
+                    "Response": "...I know everything about you.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                },
+                {
+                    "Text": "Everything you've ever said.",
+                    "Response": "...Okay. That's a lot.",
+                    "ReactionImage": "una/face_eyes_closed_shy.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 9, "Passion": 6},
+                },
+                {
+                    "Text": "A few things.",
+                    "Response": "...Only a few.",
+                    "ReactionImage": "una/face_hurt.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 5},
+                },
+            ],
+        },
+    ],
+    "Enraged": [
+        {
+            "Intro": "You listen to love songs like they're about someone.",
+            "Question": "WHO are they about?!",
+            "Answers": [
+                {
+                    "Text": "You. They're about you.",
+                    "Response": "...Only me. Nobody else in them.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 4, "Passion": 5},
+                },
+                {
+                    "Text": "Nobody. I just like the beat.",
+                    "Response": "...Just the beat. Fine.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": 2},
+                },
+                {
+                    "Text": "Someone you'll never meet.",
+                    "Response": "I'LL MEET THEM.",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 20, "Happiness": -15},
+                },
+            ],
+        },
+        {
+            "Intro": "Spotify knows your favourite artist.",
+            "Question": "Would you drop them if I asked?!",
+            "Answers": [
+                {
+                    "Text": "Yes. For you.",
+                    "Response": "...I'll remember.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 4, "Passion": 5},
+                },
+                {
+                    "Text": "I'd listen less, maybe.",
+                    "Response": "...Less is a start.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": 2},
+                },
+                {
+                    "Text": "No way. They're my favourite.",
+                    "Response": "I'M YOUR FAVOURITE.",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 20, "Happiness": -15},
+                },
+            ],
+        },
+        {
+            "Intro": "Every song on your Spotify is someone else's voice.",
+            "Question": "Why do you need so many voices that aren't MINE?!",
+            "Answers": [
+                {
+                    "Text": "I don't. Yours is enough.",
+                    "Response": "...Then turn them off.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 4, "Passion": 5},
+                },
+                {
+                    "Text": "It's just background.",
+                    "Response": "...I'M NOT BACKGROUND.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": 2},
+                },
+                {
+                    "Text": "Because yours is annoying.",
+                    "Response": "ANNOYING?! YOU THINK I'M ANNOYING?!",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 25, "Happiness": -18},
+                },
+            ],
+        },
+    ],
+}

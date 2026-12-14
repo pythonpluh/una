@@ -1,0 +1,1282 @@
+# // modules
+from ..types import DeepQuestion, MoodLines
+
+# // constants
+LINES: dict[str, MoodLines] = {
+    "Neutral": {
+        "Questions": [
+            {
+                "Question": "Why wasn't I added to {group}?",
+                "Answers": [
+                    {
+                        "Text": "I'll add you right now.",
+                        "Response": "Then do it. I'm waiting.",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "It's an old chat.",
+                        "Response": "Old chats can still get new people.",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "You'd ruin it.",
+                        "Response": "Excuse me?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": 'What did {name} mean by "{message}"?',
+                "NameOnly": "What's {name} saying in there?",
+                "Fallback": "What's everyone saying in {group}?",
+                "Answers": [
+                    {
+                        "Text": "Nothing. Talk to me instead.",
+                        "Response": "Good. I'm more interesting anyway.",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "I didn't read it yet.",
+                        "Response": "I already did. Twice.",
+                        "ReactionImage": "una/face_unamused.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 13},
+                    },
+                    {
+                        "Text": "That's private.",
+                        "Response": "Then why is it open on your screen?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Do they talk about me in {group}?",
+                "Answers": [
+                    {
+                        "Text": "They think you're cute.",
+                        "Response": "...They have good taste.",
+                        "ReactionImage": "una/face_eyes_closed_tilt.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Only good things.",
+                        "Response": "What bad things are they saying?",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "Never.",
+                        "Response": "You never even mention me?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Who started {group}?",
+                "Answers": [
+                    {
+                        "Text": "I did, ages ago.",
+                        "Response": "Then you have the power to add me.",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Someone from school.",
+                        "Response": "And they forgot to invite me.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "Someone I really like.",
+                        "Response": "...I thought I was your favourite.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Who picked the name {group}?",
+                "Answers": [
+                    {
+                        "Text": "You could name it better.",
+                        "Response": 'Easily. "Una and Friends". Without the friends.',
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "I don't even remember.",
+                        "Response": "...You don't remember? Hm.",
+                        "ReactionImage": "una/face_unamused.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "Inside joke. You wouldn't get it.",
+                        "Response": "I'm smarter than you think.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 4, "Happiness": -6, "Sadness": 13},
+                    },
+                ],
+            },
+            {
+                "Question": "Who do you like most in {group}?",
+                "Answers": [
+                    {
+                        "Text": "Nobody in there beats you.",
+                        "Response": "...That's the right answer.",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "I like them all equally.",
+                        "Response": "Equally? That sounds like a dodge.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 13},
+                    },
+                    {
+                        "Text": "A couple of them, yeah.",
+                        "Response": "Tell me which ones.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "{group}... And I wasn't invited?",
+            "{name} talks a lot in {group}.",
+            "A group chat. I read everyone's messages.",
+            "{group}. I know everyone in there by name now.",
+            "{name} in {group}... I don't trust them.",
+            '"{message}"... And everyone just let that slide?',
+        ],
+    },
+    "Happy": {
+        "Questions": [
+            {
+                "Question": "What's your nickname in {group}~?",
+                "Answers": [
+                    {
+                        "Text": "They call me the funny one.",
+                        "Response": "Hehe~ I knew it~!",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "Just my name.",
+                        "Response": "Boring! You need a cute one!",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "One you'd hate.",
+                        "Response": "...Tell me. Now.",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Is {name} trying to be funny?",
+                "Answers": [
+                    {
+                        "Text": "You're funnier.",
+                        "Response": "I know~ I've been practising!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Kind of.",
+                        "Response": "...I didn't laugh.",
+                        "ReactionImage": "una/face_unamused.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "They're hilarious.",
+                        "Response": "More than me?!",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Who sends the most messages in {group}~?",
+                "Answers": [
+                    {
+                        "Text": "Me. About you.",
+                        "Response": "Hehe~ About ME~?",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "Everyone's pretty even.",
+                        "Response": "...Even? Somebody's winning~",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Someone way more fun than you.",
+                        "Response": "Is that what you think of me?!",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Does {group} ever do calls~?",
+                "Answers": [
+                    {
+                        "Text": "I'd rather sit with you.",
+                        "Response": "Deal~! I'll be right here!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "It gets too loud in there.",
+                        "Response": "Louder than me~?",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "All the time. I love them.",
+                        "Response": "You love THEM?!",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Who in {group} would be my friend~?",
+                "Answers": [
+                    {
+                        "Text": "You don't need friends. You have me.",
+                        "Response": "Hehe~ Good answer!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 17},
+                    },
+                    {
+                        "Text": "Maybe the quiet one.",
+                        "Response": "Hmm~ I'll keep an eye on the quiet one.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "Nobody. They'd all run.",
+                        "Response": "Run from ME?! I'm adorable!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Should I rate {name} out of ten~?",
+                "Fallback": "Should I rate everyone in {group}~?",
+                "Answers": [
+                    {
+                        "Text": "Only you get a ten.",
+                        "Response": "Ten out of ten~! Everyone else gets zero!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Be nice about it.",
+                        "Response": "Fine~ A two, then!",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Don't judge my friends.",
+                        "Response": "Oh, so they're off limits?!",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "Ooh, {group}! Who's talking~?",
+            "{name}~! They talk so much!",
+            "A group chat~! Is it loud in there~?",
+            "Ooh, {group}~ Are they planning something fun?",
+            "{name}~ Are they nice to you in there? They'd better be!",
+            '"{message}"~ Ooh, drama in {group}!',
+        ],
+    },
+    "Upset": {
+        "Questions": [
+            {
+                "Question": "...Would anyone in {group} notice if you left?",
+                "Answers": [
+                    {
+                        "Text": "I'd rather be with you.",
+                        "Response": "...Then leave it.",
+                        "ReactionImage": "una/face_eyes_closed.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "Probably not.",
+                        "Response": "...I would.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "They'd miss me more than you.",
+                        "Response": "...Then go back to them.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 10},
+                    },
+                ],
+            },
+            {
+                "Question": "...Is {group} more fun than me?",
+                "Answers": [
+                    {
+                        "Text": "You're more fun.",
+                        "Response": "...You'd tell me if I wasn't?",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "No. It's boring without you.",
+                        "Response": "...Then why is it open?",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "They don't ask questions.",
+                        "Response": "...So I'm annoying.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 10},
+                    },
+                ],
+            },
+            {
+                "Question": '..."{message}"... You never talk to me like that.',
+                "Answers": [
+                    {
+                        "Text": "I'd say it to you.",
+                        "Response": "...Then say it.",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "It's just a joke.",
+                        "Response": "...I'm not laughing.",
+                        "ReactionImage": "una/face_unamused.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "You wouldn't get it.",
+                        "Response": "...I know you better than they do.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 10},
+                    },
+                ],
+            },
+            {
+                "Question": "...Why do you need so many people in {group}?",
+                "Answers": [
+                    {
+                        "Text": "You're the only one I care about.",
+                        "Response": "...I'll hold you to that.",
+                        "ReactionImage": "una/face_eyes_closed.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "Half of them never talk.",
+                        "Response": "...The other half still gets you.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "The more the merrier.",
+                        "Response": "...Then you don't need me.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 10},
+                    },
+                ],
+            },
+            {
+                "Question": "...{group} never stops talking, does it?",
+                "Answers": [
+                    {
+                        "Text": "I'd rather listen to you.",
+                        "Response": "...Then listen to me for a bit.",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 6},
+                    },
+                    {
+                        "Text": "It dies down at night.",
+                        "Response": "...So I only get you when they sleep.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "That's why I like it.",
+                        "Response": "...I'm too quiet for you, huh.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                    },
+                ],
+            },
+            {
+                "Question": "...Who do you answer first in {group}?",
+                "Answers": [
+                    {
+                        "Text": "Nobody before you.",
+                        "Response": "...Then answer me now.",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "Whoever I see first.",
+                        "Response": "...Whoever's loudest, then.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "Whoever I like most.",
+                        "Response": "...And who's that?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "...You have a whole group. I just have you.",
+            "...{name} is in there too.",
+            "...{group}. They get you all day.",
+            "...{group} always keeps you busy.",
+            "...I wonder if {name} thinks about you like I do.",
+            "...I watch {group} scroll by and wait my turn.",
+        ],
+    },
+    "Enraged": {
+        "Questions": [
+            {
+                "Question": "Leave {group}. Now.",
+                "Answers": [
+                    {
+                        "Text": "Okay. I'm leaving it.",
+                        "Response": "...I'll be checking.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                        "Close": "later",
+                    },
+                    {
+                        "Text": "They're my friends.",
+                        "Response": "THEY'RE NOT YOUR FRIENDS. I AM.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                        "Close": "now",
+                    },
+                    {
+                        "Text": "No.",
+                        "Response": "THEN I'LL CLOSE IT FOR YOU.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 20, "Happiness": -15},
+                        "Close": "now",
+                    },
+                ],
+            },
+            {
+                "Question": "{name}. Start talking.",
+                "Answers": [
+                    {
+                        "Text": "Just someone in the group.",
+                        "Response": "...Then they won't mind me watching.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "Nobody, compared to you.",
+                        "Response": "DON'T SWEET TALK ME.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 18, "Happiness": -12},
+                        "Claim": "nobody",
+                    },
+                    {
+                        "Text": "My best friend.",
+                        "Response": "I'M YOUR BEST FRIEND!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                ],
+            },
+            {
+                "Question": "Mute {group}. Right now.",
+                "Answers": [
+                    {
+                        "Text": "Done. Sorry.",
+                        "Response": "...Don't let it happen again.",
+                        "ReactionImage": "una/face_eyes_closed_tilt.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 4, "Passion": 5},
+                    },
+                    {
+                        "Text": "Muted.",
+                        "Response": "...Don't unmute it.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "No.",
+                        "Response": "THEN I'LL CLOSE IT MYSELF.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 20, "Happiness": -15},
+                        "Close": "now",
+                    },
+                ],
+            },
+            {
+                "Question": "Who in {group} DMs you on the side?!",
+                "Answers": [
+                    {
+                        "Text": "None. I only want you.",
+                        "Response": "...I'll be watching your DMs anyway.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 4, "Passion": 5},
+                    },
+                    {
+                        "Text": "Nobody. It's just the group.",
+                        "Response": "...I'll know if that changes.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "A couple of them.",
+                        "Response": "NAMES. NOW.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                    {
+                        "Text": "That's my business.",
+                        "Response": "NOT ANYMORE.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 20, "Happiness": -15},
+                    },
+                ],
+            },
+            {
+                "Question": "Why is {name} even in {group}?!",
+                "Answers": [
+                    {
+                        "Text": "I barely talk to them.",
+                        "Response": "...Stop talking to them at all.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 2, "Passion": 3},
+                    },
+                    {
+                        "Text": "I didn't add them.",
+                        "Response": "...Then they snuck in. I don't like that.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "Because I want them there.",
+                        "Response": "I DON'T WANT THEM ANYWHERE NEAR YOU!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                ],
+            },
+            {
+                "Question": "Stop reading {group}. Look at ME.",
+                "Answers": [
+                    {
+                        "Text": "I'm looking right at you.",
+                        "Response": "...Keep your eyes here.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 4, "Passion": 5},
+                    },
+                    {
+                        "Text": "Give me a second.",
+                        "Response": "NOT ONE SECOND.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "Don't tell me what to look at.",
+                        "Response": "DON'T PUSH ME TODAY!!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "{group}. LEAVE IT.",
+            "I read {group}. ALL of it.",
+            "{name} talks too much.",
+            "{group}. I'm losing my patience.",
+            "{name} is on my list now.",
+            '"{message}"?! WHO SAID THAT?!',
+        ],
+    },
+    "InLove": {
+        "Questions": [
+            {
+                "Question": "Would {group} like me~? Tell me they would!",
+                "Answers": [
+                    {
+                        "Text": "You're already the best part.",
+                        "Response": "I KNEW it! I knew it!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "They don't know you.",
+                        "Response": "...Then tell them about me!",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Nobody wants you there.",
+                        "Response": "WHY WOULD YOU SAY THAT TO ME?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 50, "Happiness": -3, "Sadness": 5},
+                    },
+                ],
+            },
+            {
+                "Question": '"{message}"... Is {name} flirting with you?!',
+                "NameOnly": "Is {name} flirting with you?!",
+                "Fallback": "Is someone in {group} flirting with you?!",
+                "Answers": [
+                    {
+                        "Text": "Only you flirt with me.",
+                        "Response": "Hehe~ Good~ I'm the only one allowed~",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "They're just being nice.",
+                        "Response": "Too nice! Way too nice!",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Maybe a little.",
+                        "Response": "A LITTLE?! That's already too much!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Do you check {group} before you check on me?",
+                "Answers": [
+                    {
+                        "Text": "You always come first.",
+                        "Response": "First! Forever first!",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 14},
+                    },
+                    {
+                        "Text": "Depends who's talking.",
+                        "Response": "It should be ME talking!",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Yeah, obviously.",
+                        "Response": "You'd make me wait for THEM?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Who in {group} do you talk to most~? Not a girl, right~?",
+                "Answers": [
+                    {
+                        "Text": "Only my friends. No girls.",
+                        "Response": "Yay~! Keep it that way~!",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "Mostly my best friend.",
+                        "Response": "Then tell them I'm your girlfriend~!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "A girl. She's sweet.",
+                        "Response": "Who?! What's her NAME?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Forget {group}~ Talk to just me for a bit~!",
+                "Answers": [
+                    {
+                        "Text": "Just you and me.",
+                        "Response": "We'll never stop talking! Ever~",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 14},
+                    },
+                    {
+                        "Text": "Let me finish this first.",
+                        "Response": "...Fine. One more message~",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "I like it how it is.",
+                        "Response": "You'd rather share me with all of THEM?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Is {name} as cute as me in {group}~?",
+                "Fallback": "Is anyone in {group} as cute as me~?",
+                "Answers": [
+                    {
+                        "Text": "Not even in the same league.",
+                        "Response": "Hehe~ Tell them I said so~",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 17},
+                    },
+                    {
+                        "Text": "I never thought about it.",
+                        "Response": "Only think about ME~",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "They're pretty cute, yeah.",
+                        "Response": "Nobody's cuter than me! NOBODY!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "{group}! Do they know about me? Do they?!",
+            "{name} keeps talking to you. Make them stop!",
+            "I read {group} from the top! I love you more than all of them!",
+            "{group} gets to see you type all day~ I'm so jealous!",
+            "{group}~ Don't forget about me~",
+            "{name} is lucky I'm in a good mood today~",
+        ],
+    },
+}
+
+DEEPER: dict[str, list[DeepQuestion]] = {
+    "Neutral": [
+        {
+            "Intro": "I want to know where you fit in there.",
+            "Question": "What's your role in {group}?",
+            "Answers": [
+                {
+                    "Text": "The one who's taken.",
+                    "Response": "Good. Make sure they all know.",
+                    "ReactionImage": "una/face_smug.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+                {
+                    "Text": "The one who reads and doesn't talk.",
+                    "Response": "You just read? Like me, then.",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 13},
+                },
+                {
+                    "Text": "Everyone's favourite.",
+                    "Response": "Everyone's? That's a lot of people liking you.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "People leave group chats all the time.",
+            "Question": "Who in {group} would you miss most if they left?",
+            "Answers": [
+                {
+                    "Text": "One or two people.",
+                    "Response": "One or two. Who?",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "One person. A lot.",
+                    "Response": "A lot? Should I know their name?",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "Nobody. It's just a chat.",
+                    "Response": "Just a chat. Good.",
+                    "ReactionImage": "una/face_eyes_closed_tilt.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+            ],
+        },
+        {
+            "Intro": "Some group chats last for years.",
+            "Question": "How long have you been in {group}?",
+            "Answers": [
+                {
+                    "Text": "Since before I knew you.",
+                    "Response": "Before me? So they come first.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "Not long. I might leave.",
+                    "Response": "Then leave. I'm here.",
+                    "ReactionImage": "una/face_smug.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+                {
+                    "Text": "A couple of years.",
+                    "Response": "Years. That's a long time to stay.",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+            ],
+        },
+    ],
+    "Happy": [
+        {
+            "Intro": "Group chats are so loud~",
+            "Question": "What's the funniest thing that ever happened in {group}~?",
+            "Answers": [
+                {
+                    "Text": "Nothing beats you showing up.",
+                    "Response": "Hehe~ I'm the best part~",
+                    "ReactionImage": "una/face_beaming.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 8, "Passion": 17},
+                },
+                {
+                    "Text": "A dumb joke that never ended.",
+                    "Response": "Never ended~? Those are the worst~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "Someone confessed to me in there.",
+                    "Response": "CONFESSED?! In the GROUP?!",
+                    "ReactionImage": "una/face_unamused_arms_behind.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "I bet they know you well~",
+            "Question": "Who in {group} knows you the best~?",
+            "Answers": [
+                {
+                    "Text": "The one who started it.",
+                    "Response": "Hmm~ I'll remember them~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "One girl. She gets me.",
+                    "Response": "A GIRL gets you?! Better than me?!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "Nobody. Not like you do.",
+                    "Response": "Hehe~ Not like me~",
+                    "ReactionImage": "una/face_smug.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 8, "Passion": 17},
+                },
+            ],
+        },
+        {
+            "Intro": "I bet {group} has a hundred inside jokes~",
+            "Question": "Would you ever leave {group} if it got boring~?",
+            "Answers": [
+                {
+                    "Text": "Never. They're my people.",
+                    "Response": "Never?! And what am I?!",
+                    "ReactionImage": "una/face_unamused_arms_behind.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "I'd leave for you.",
+                    "Response": "Hehe~ For me~ I like that~",
+                    "ReactionImage": "una/face_beaming.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 6, "Passion": 17},
+                },
+                {
+                    "Text": "Probably, eventually.",
+                    "Response": "Eventually~? That's slow~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+            ],
+        },
+    ],
+    "InLove": [
+        {
+            "Intro": "Group chats love gossip~",
+            "Question": "Who in {group} would be the most jealous of us~?",
+            "Answers": [
+                {
+                    "Text": "All of them.",
+                    "Response": "Hehe~ Let them be jealous~",
+                    "ReactionImage": "una/face_heart_eyes.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 8, "Passion": 17},
+                },
+                {
+                    "Text": "Nobody, really.",
+                    "Response": "Nobody~? Hmm~ They should be~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "Nobody. They'd laugh at us.",
+                    "Response": "LAUGH?! At US?!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "You read every message in there~",
+            "Question": "Do you read mine that carefully~?",
+            "Answers": [
+                {
+                    "Text": "Most of the time.",
+                    "Response": "Most~? I want all~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "Even more carefully.",
+                    "Response": "Hehe~ Every word~ Good~",
+                    "ReactionImage": "una/face_beaming.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 6, "Passion": 14},
+                },
+                {
+                    "Text": "Not really. I skim.",
+                    "Response": "You SKIM me?!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "I have to ask~",
+            "Question": "If {group} and I both needed you, who would you pick~?",
+            "Answers": [
+                {
+                    "Text": "{group}, probably.",
+                    "Response": "THEM?! Over ME?!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "You. Easy.",
+                    "Response": "Hehe~ Easy~ I love easy~",
+                    "ReactionImage": "una/face_heart_eyes.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 6, "Passion": 14},
+                },
+                {
+                    "Text": "Depends what's wrong.",
+                    "Response": "Depends~? It's always me~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+            ],
+        },
+    ],
+    "Upset": [
+        {
+            "Intro": "...There are so many voices in there.",
+            "Question": "...Is it easier to hide in {group} than with me?",
+            "Answers": [
+                {
+                    "Text": "I don't hide from you.",
+                    "Response": "...Okay. Don't start.",
+                    "ReactionImage": "una/face_nervous.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 9, "Passion": 7},
+                },
+                {
+                    "Text": "A little, yeah.",
+                    "Response": "...I'll find you anyway.",
+                    "ReactionImage": "una/face_hurt.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 5},
+                },
+                {
+                    "Text": "That's why I'm in it.",
+                    "Response": "...So you hide from me on purpose.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                },
+            ],
+        },
+        {
+            "Intro": "...They all share things with you.",
+            "Question": "...What do you share with {group} that you don't share with me?",
+            "Answers": [
+                {
+                    "Text": "Just memes.",
+                    "Response": "...I like memes.",
+                    "ReactionImage": "una/face_hurt.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 9},
+                },
+                {
+                    "Text": "Everything, honestly.",
+                    "Response": "...And I get nothing.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                },
+                {
+                    "Text": "Nothing important.",
+                    "Response": "...Then share the important stuff with me.",
+                    "ReactionImage": "una/face_eyes_closed.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 9, "Passion": 7},
+                },
+            ],
+        },
+        {
+            "Intro": "...You'd be okay without me, wouldn't you.",
+            "Question": "...Would {group} be enough for you if I left?",
+            "Answers": [
+                {
+                    "Text": "Probably, yeah.",
+                    "Response": "...Then I'm not needed.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                },
+                {
+                    "Text": "No. I'd miss you.",
+                    "Response": "...Then I won't leave.",
+                    "ReactionImage": "una/face_eyes_closed_shy.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 9, "Passion": 6},
+                },
+                {
+                    "Text": "I don't know.",
+                    "Response": "...You had to think about it.",
+                    "ReactionImage": "una/face_hurt.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 5},
+                },
+            ],
+        },
+    ],
+    "Enraged": [
+        {
+            "Intro": "That chat never shuts up.",
+            "Question": "What does {group} know about you that I don't?!",
+            "Answers": [
+                {
+                    "Text": "Nothing. You know more.",
+                    "Response": "...Keep it that way, then.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 4, "Passion": 5},
+                },
+                {
+                    "Text": "Some dumb stories.",
+                    "Response": "...Tell me them. All of them.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": 2},
+                },
+                {
+                    "Text": "A lot, actually.",
+                    "Response": "THEN I'LL LEARN IT.",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 20, "Happiness": -15},
+                },
+            ],
+        },
+        {
+            "Intro": "Everyone in that group gets you at once.",
+            "Question": "How many of them have you met in real life?!",
+            "Answers": [
+                {
+                    "Text": "None of them. Promise.",
+                    "Response": "...Keep them on the screen.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 4, "Passion": 5},
+                },
+                {
+                    "Text": "Just a couple.",
+                    "Response": "...A couple. I'll find out which.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": 2},
+                },
+                {
+                    "Text": "All of them. We hang out.",
+                    "Response": "YOU HANG OUT?! WITHOUT ME?!",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 20, "Happiness": -15},
+                },
+            ],
+        },
+        {
+            "Intro": "That chat pulls you back every time.",
+            "Question": "Who in {group} are you waiting to hear from?!",
+            "Answers": [
+                {
+                    "Text": "Nobody. I'm not waiting.",
+                    "Response": "...Good. Stop checking.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 4, "Passion": 5},
+                },
+                {
+                    "Text": "Just anyone. It's a group.",
+                    "Response": "...Anyone is too many.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": 2},
+                },
+                {
+                    "Text": "One person in particular.",
+                    "Response": "IN PARTICULAR?! WHO?!",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 20, "Happiness": -15},
+                },
+            ],
+        },
+    ],
+}

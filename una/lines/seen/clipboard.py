@@ -1,0 +1,1287 @@
+# // modules
+from ..types import DeepQuestion, MoodLines
+
+# // constants
+LINES: dict[str, MoodLines] = {
+    "Neutral": {
+        "Questions": [
+            {
+                "Question": 'You copied "{clip}". Did you write that yourself?',
+                "Fallback": "Did you write what you copied yourself?",
+                "Answers": [
+                    {
+                        "Text": "I did. Like it?",
+                        "Response": "...It's good. Write me one.",
+                        "ReactionImage": "una/face_eyes_closed_tilt.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Just found it.",
+                        "Response": "...Found it where?",
+                        "ReactionImage": "una/face_unamused.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "Stop reading my clipboard.",
+                        "Response": "...What don't you want me to see?",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 4, "Sadness": 13},
+                    },
+                ],
+            },
+            {
+                "Question": '"{clip}"... Do you know it by heart yet?',
+                "Fallback": "Do you know what you copied by heart yet?",
+                "Answers": [
+                    {
+                        "Text": "I know your lines instead.",
+                        "Response": "...Then what am I about to say?",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "That's why I copied it.",
+                        "Response": "...What if you lose the copy?",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "Stop reading my stuff.",
+                        "Response": "YOUR stuff? It's OURS.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": '"{clip}"... What does it mean? I won\'t tell!',
+                "Fallback": "What does that bit you copied mean? I won't tell!",
+                "Answers": [
+                    {
+                        "Text": "Come closer.",
+                        "Response": "...Okay. Whisper it.",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "It's a long story.",
+                        "Response": "...I'm sitting down.",
+                        "ReactionImage": "una/face_neutral.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "You wouldn't understand.",
+                        "Response": "Try me.",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 4, "Sadness": 13},
+                    },
+                ],
+            },
+            {
+                "Question": 'Why copy "{clip}" when you could whisper it to me?',
+                "Fallback": "Why copy that when you could whisper it to me?",
+                "Answers": [
+                    {
+                        "Text": "I like your voice better.",
+                        "Response": "...Then I'll whisper it to you.",
+                        "ReactionImage": "una/face_eyes_closed_tilt.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "It's easier this way.",
+                        "Response": "...I'm right here.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "You can't keep a secret.",
+                        "Response": "...When have I ever told on you?",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 4, "Sadness": 13},
+                    },
+                ],
+            },
+            {
+                "Question": 'Are you going to replace "{clip}" soon?',
+                "Answers": [
+                    {
+                        "Text": "Only if you give me something better.",
+                        "Response": "...I'll think of something. Wait there.",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Whenever I need to.",
+                        "Response": "I'll still remember this one after it's gone.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "Why are you tracking that?",
+                        "Response": "Because everything you touch is interesting.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": 'Should I check "{clip}" before you paste it?',
+                "Answers": [
+                    {
+                        "Text": "Please do.",
+                        "Response": "...It's fine. You can paste it now.",
+                        "ReactionImage": "una/face_eyes_closed_tilt.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "It's fine as it is.",
+                        "Response": "...I wasn't really asking.",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "I don't need you checking my stuff.",
+                        "Response": "I check everything of yours.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            '"{clip}". I read it twice.',
+            '"{clip}". I said it out loud to see how it sounds.',
+            '"{clip}"... I\'ll remember that for you.',
+            '"{clip}". Still sitting there waiting to be pasted.',
+            '"{clip}". You copied it, so now I know it too.',
+            '"{clip}"... Funny thing to hold onto.',
+        ],
+    },
+    "Happy": {
+        "Questions": [
+            {
+                "Question": 'Who are you copying "{clip}" for?',
+                "Fallback": "Who are you copying that for?",
+                "Answers": [
+                    {
+                        "Text": "You, obviously.",
+                        "Response": "You copied it just for me?!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "It's for me.",
+                        "Response": "...Can we share?",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Someone special.",
+                        "Response": "You had better be looking at me.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": 'Did "{clip}" make you smile when you copied it~?',
+                "Fallback": "Did what you copied make you smile~?",
+                "Answers": [
+                    {
+                        "Text": "A little. It reminded me of you.",
+                        "Response": "Hehe~ Then I like it too~",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "It's just text.",
+                        "Response": "Just text~? Hmm~",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "It's for someone else.",
+                        "Response": "...Someone else smiles at it?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": '"{clip}"~ Did you copy that for later, or for now?',
+                "Fallback": "Did you copy that for later, or for now~?",
+                "Answers": [
+                    {
+                        "Text": "For later. With you.",
+                        "Response": "Hehe~ Later, with me~ I'll wait~",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Just for now.",
+                        "Response": "...Gone soon, then.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Doesn't matter to you.",
+                        "Response": "Everything you do matters to me!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": '"{clip}"... Can I guess where you\'re gonna paste it?',
+                "Fallback": "Can I guess where you're gonna paste that?",
+                "Answers": [
+                    {
+                        "Text": "You get three guesses.",
+                        "Response": "Hehe~ A letter to me~ Am I right~?",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "You'll see.",
+                        "Response": "I was going to see anyway.",
+                        "ReactionImage": "una/face_unamused.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "In a private chat.",
+                        "Response": "...Who are you sending it to?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": 'How many times are you going to paste "{clip}"?',
+                "Fallback": "How many times are you going to paste that?",
+                "Answers": [
+                    {
+                        "Text": "Once for every kiss.",
+                        "Response": "Hehe~ Just hold the keys down.",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Once.",
+                        "Response": "What a waste of a perfectly good copy.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Until you go away.",
+                        "Response": "You want me to GO AWAY?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": '"{clip}"~ Is it a secret?',
+                "Fallback": "Is what you copied a secret~?",
+                "Answers": [
+                    {
+                        "Text": "Not from you.",
+                        "Response": "Yay! No secrets~!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Kind of.",
+                        "Response": "...Kind of? I'll wait~",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "Don't touch my stuff.",
+                        "Response": "Why are you so touchy?!",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            'Copy, paste, copy, paste~ "{clip}" is my favourite so far!',
+            '"{clip}"~ I\'m keeping that one!',
+            'Hehe~ I\'m pretending "{clip}" is about me.',
+            '"{clip}"~ Caught it before you pasted!',
+            'Ooh, "{clip}"~ You have such good taste in copying!',
+            '"{clip}"~ Now it\'s stuck in my head! Hehe~',
+        ],
+    },
+    "Upset": {
+        "Questions": [
+            {
+                "Question": '..."{clip}". Is that for someone else?',
+                "Answers": [
+                    {
+                        "Text": "It's for you.",
+                        "Response": "...Then paste it here. Show me.",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "It's for school.",
+                        "Response": "...Okay. School can have it.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "Yes.",
+                        "Response": "...Of course it is.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 10},
+                    },
+                ],
+            },
+            {
+                "Question": '...You copied "{clip}". Have you ever saved anything I said?',
+                "Answers": [
+                    {
+                        "Text": "I remember all of it.",
+                        "Response": "...Say one back to me, then.",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 6},
+                    },
+                    {
+                        "Text": "You don't say much.",
+                        "Response": "...I say a lot. You don't listen.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "Nothing worth saving.",
+                        "Response": "...You've never listened anyway.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                    },
+                ],
+            },
+            {
+                "Question": '..."{clip}". Did you copy that from someone?',
+                "Answers": [
+                    {
+                        "Text": "From a note about you.",
+                        "Response": "...You keep notes about me?",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "From a website.",
+                        "Response": "...As long as it's not a person.",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "From someone I like.",
+                        "Response": "...I knew you liked someone.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                    },
+                ],
+            },
+            {
+                "Question": '...Is "{clip}" important to you?',
+                "Answers": [
+                    {
+                        "Text": "Not as important as you.",
+                        "Response": "...Okay. I wanted to hear that.",
+                        "ReactionImage": "una/face_eyes_closed.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "Just for a minute.",
+                        "Response": "...Everything's just for a minute with you.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "More than this talk.",
+                        "Response": "...Fine. Keep it.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 10},
+                    },
+                ],
+            },
+            {
+                "Question": '...Would you be mad if "{clip}" got erased?',
+                "Answers": [
+                    {
+                        "Text": "Not if you're the one who did it.",
+                        "Response": "...You really wouldn't be mad?",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 6},
+                    },
+                    {
+                        "Text": "I'd just copy it again.",
+                        "Response": "...Then it wouldn't matter.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "Yeah. Leave it alone.",
+                        "Response": "...You care more about that than me.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": '...Have you ever copied my name like "{clip}"?',
+                "Answers": [
+                    {
+                        "Text": "I don't need to. I know it by heart.",
+                        "Response": "...Say it, then.",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "It's only three letters.",
+                        "Response": "...Three letters you never type.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "Why would I copy your name?",
+                        "Response": "...Forget I asked.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            '..."{clip}". You never copy anything I say.',
+            '...You\'ll paste "{clip}" somewhere and forget it.',
+            '...I\'ll hold onto "{clip}" for you. I hold onto everything.',
+            '..."{clip}". You keep all kinds of things, just not me.',
+            '...You copied "{clip}" and didn\'t even tell me why.',
+            '..."{clip}". I hope whoever gets it likes it.',
+        ],
+    },
+    "Enraged": {
+        "Questions": [
+            {
+                "Question": '"{clip}". Who\'s getting that?',
+                "Answers": [
+                    {
+                        "Text": "Nobody. It's for me.",
+                        "Response": "...It better be.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "You.",
+                        "Response": "...Then paste it. Here. Now.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 2, "Passion": 3},
+                    },
+                    {
+                        "Text": "Someone who deserves it.",
+                        "Response": "AND I DON'T?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                ],
+            },
+            {
+                "Question": 'Delete "{clip}".',
+                "Answers": [
+                    {
+                        "Text": "Okay. It's gone.",
+                        "Response": "...Good.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "Copy me instead.",
+                        "Response": "...Fine. Just this once.",
+                        "ReactionImage": "una/face_eyes_closed_tilt.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 4, "Passion": 5},
+                    },
+                    {
+                        "Text": "Why?",
+                        "Response": "BECAUSE I SAID SO.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 20, "Happiness": -15},
+                    },
+                    {
+                        "Text": "I need it.",
+                        "Response": "MORE THAN YOU NEED ME?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 18, "Happiness": -12},
+                    },
+                ],
+            },
+            {
+                "Question": '"{clip}". Where were you going to paste that?',
+                "Answers": [
+                    {
+                        "Text": "In a note to myself.",
+                        "Response": "...Show me the note.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "In a chat.",
+                        "Response": "WHOSE CHAT?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                    {
+                        "Text": "Nowhere, I copied it by accident.",
+                        "Response": "...Then you won't miss it.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 2, "Passion": 3},
+                    },
+                ],
+            },
+            {
+                "Question": '"{clip}". Is that about ME?',
+                "Answers": [
+                    {
+                        "Text": "It's all about you.",
+                        "Response": "...It'd better be.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 4, "Passion": 5},
+                    },
+                    {
+                        "Text": "No. It's for work.",
+                        "Response": "...Fine. I'll allow it.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "Why would it be about you?",
+                        "Response": "WHY WOULDN'T IT BE?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 20, "Happiness": -15},
+                    },
+                    {
+                        "Text": "It's about someone else.",
+                        "Response": "WHO. ELSE.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                ],
+            },
+            {
+                "Question": '"{clip}". What are you planning?',
+                "Answers": [
+                    {
+                        "Text": "A surprise for you.",
+                        "Response": "...It'd better be a good one.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 2, "Passion": 3},
+                    },
+                    {
+                        "Text": "Nothing. I swear.",
+                        "Response": "...Nothing doesn't look like that.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "You'll find out.",
+                        "Response": "I'LL FIND OUT NOW.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 20, "Happiness": -15},
+                    },
+                ],
+            },
+            {
+                "Question": '"{clip}"... Stop copying things and TALK to me.',
+                "Answers": [
+                    {
+                        "Text": "I'm all yours. No more copying.",
+                        "Response": "...Hands where I can see them.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 4, "Passion": 5},
+                    },
+                    {
+                        "Text": "Okay. I'm listening.",
+                        "Response": "...Finally.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "Can't I do two things at once?",
+                        "Response": "NOT WHILE I'M TALKING.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "\"{clip}\". Don't paste that anywhere I can't see.",
+            '"{clip}"... I\'m keeping this one. As evidence.',
+            'You copied "{clip}". I SAW.',
+            '"{clip}". I don\'t like it.',
+            "\"{clip}\"?! That's what you're busy with?!",
+            '"{clip}". Copy something NICE for once.',
+        ],
+    },
+    "InLove": {
+        "Questions": [
+            {
+                "Question": 'Can I keep "{clip}" forever?',
+                "Answers": [
+                    {
+                        "Text": "It's yours.",
+                        "Response": "Yay~ It's going on my wall!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "I still need it.",
+                        "Response": "...Then I'll borrow it. Just borrow.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "Get your own clipboard.",
+                        "Response": "Are you telling me to get lost?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": 'You copied "{clip}". Did you think of me while you did?',
+                "Answers": [
+                    {
+                        "Text": "I always think of you.",
+                        "Response": "I KNEW it! I could feel it~",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 17},
+                    },
+                    {
+                        "Text": "I was busy.",
+                        "Response": "...Too busy for one tiny thought?",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "Not everything is about you.",
+                        "Response": "Who ELSE would it be about?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": 'I wrote "{clip}" on my hand! Want to see?',
+                "Answers": [
+                    {
+                        "Text": "Show me.",
+                        "Response": "Hehe~ I wrote your name under it!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 17},
+                    },
+                    {
+                        "Text": "That's a weird thing to keep.",
+                        "Response": "...It's yours. That makes it not weird.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "Wash it off.",
+                        "Response": "...You'd rather I forgot you?",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": 'I copied "{clip}" too~ Now we match!',
+                "Answers": [
+                    {
+                        "Text": "We match everything.",
+                        "Response": "Everything~! Even our thoughts~",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "Why would you copy that?",
+                        "Response": "Because YOU copied it~!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Stop copying everything I do.",
+                        "Response": "You don't like matching with me?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": 'Read "{clip}" to me out loud~ Please?',
+                "Answers": [
+                    {
+                        "Text": "Anything for you.",
+                        "Response": "Hehe~ Now it's a present from you!",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 14},
+                    },
+                    {
+                        "Text": "It's not that interesting.",
+                        "Response": "Then read it really slowly~ I'll listen!",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "No, it's not for you.",
+                        "Response": "Then who IS it for?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": 'If "{clip}" was a love note for me, what comes next~?',
+                "Answers": [
+                    {
+                        "Text": "Yours forever.",
+                        "Response": "Forever~! I'm framing this!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 17},
+                    },
+                    {
+                        "Text": "It wouldn't make sense.",
+                        "Response": "I don't care~ It's from you!",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "It's definitely not a love note.",
+                        "Response": "You never let me pretend!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            'I\'m writing "{clip}" in my diary~ Under today!',
+            '"{clip}"~ Even the things you copy are cute.',
+            'I\'ve whispered "{clip}" to myself ten times~',
+            '"{clip}"~ I\'m memorizing it! Every letter!',
+            '"{clip}"~ I\'ll read it out at our wedding!',
+        ],
+    },
+}
+
+DEEPER: dict[str, list[DeepQuestion]] = {
+    "Neutral": [
+        {
+            "Intro": "You copy things to keep them.",
+            "Question": 'Is "{clip}" something you\'re scared to lose?',
+            "Answers": [
+                {
+                    "Text": "No. It's nothing important.",
+                    "Response": "Then let it go.",
+                    "ReactionImage": "una/face_smug.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+                {
+                    "Text": "Kind of, yeah.",
+                    "Response": "Then keep it somewhere safe.",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 13},
+                },
+                {
+                    "Text": "More than I'm scared to lose you.",
+                    "Response": "...More than losing me?",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "I remember everything you say.",
+            "Question": "Do you remember anything I've said that well?",
+            "Answers": [
+                {
+                    "Text": "Some of it.",
+                    "Response": "Some of it. Which part?",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "Not really. You say a lot.",
+                    "Response": "So you stopped listening?",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "Every word.",
+                    "Response": "Good. I'll keep talking.",
+                    "ReactionImage": "una/face_eyes_closed_shy.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+            ],
+        },
+        {
+            "Intro": "It won't sit there for long.",
+            "Question": 'Will you still remember "{clip}" tomorrow?',
+            "Answers": [
+                {
+                    "Text": "Better than I'll remember you.",
+                    "Response": "...You'd forget me first?",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "Only if it's about you.",
+                    "Response": "Then it should be about me.",
+                    "ReactionImage": "una/face_smug.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+                {
+                    "Text": "Probably not.",
+                    "Response": "Then why copy it at all?",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+            ],
+        },
+    ],
+    "Happy": [
+        {
+            "Intro": "You copy the funniest little things~",
+            "Question": 'Where did you find "{clip}"~?',
+            "Answers": [
+                {
+                    "Text": "I'll tell you everything about it.",
+                    "Response": "Hehe~ Everything~ Start now~",
+                    "ReactionImage": "una/face_beaming.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 8, "Passion": 17},
+                },
+                {
+                    "Text": "I already forgot.",
+                    "Response": "Already~? That was fast~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "In someone's chat.",
+                    "Response": "Someone's CHAT?! Whose?!",
+                    "ReactionImage": "una/face_unamused_arms_behind.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "Your clipboard is like a little pocket~",
+            "Question": "What's the best thing you ever kept in it~?",
+            "Answers": [
+                {
+                    "Text": "A password, probably.",
+                    "Response": "A password~? Careful with those~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "Someone's number.",
+                    "Response": "Someone's NUMBER?! Whose?!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                },
+                {
+                    "Text": "A picture I really liked.",
+                    "Response": "Hehe~ I hope it was cute~",
+                    "ReactionImage": "una/face_smug.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+            ],
+        },
+        {
+            "Intro": "Hehe~ I want to see where it goes~",
+            "Question": 'Are you going to paste "{clip}" somewhere I\'ll see~?',
+            "Answers": [
+                {
+                    "Text": "Somewhere private.",
+                    "Response": "Private?! Then I'll find it!",
+                    "ReactionImage": "una/face_unamused_arms_behind.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "Wherever you want it.",
+                    "Response": "Hehe~ Somewhere I can read it~",
+                    "ReactionImage": "una/face_beaming.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 6, "Passion": 17},
+                },
+                {
+                    "Text": "I haven't decided.",
+                    "Response": "Hmm~ Decide soon~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+            ],
+        },
+    ],
+    "InLove": [
+        {
+            "Intro": "I love the little things you copy~",
+            "Question": 'Does "{clip}" make you happy~?',
+            "Answers": [
+                {
+                    "Text": "Not as happy as you do.",
+                    "Response": "Hehe~ Nothing does~",
+                    "ReactionImage": "una/face_heart_eyes.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 8, "Passion": 17},
+                },
+                {
+                    "Text": "It's just useful.",
+                    "Response": "Useful~? So serious~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "It's from someone I like.",
+                    "Response": "From someone you LIKE?! Delete it!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "Everything you copy says something about you~",
+            "Question": 'What does "{clip}" say about you~?',
+            "Answers": [
+                {
+                    "Text": "That I'm busy, mostly.",
+                    "Response": "Busy~? Not too busy for me~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "That I'm thinking of you.",
+                    "Response": "Hehe~ Good~ Keep thinking~",
+                    "ReactionImage": "una/face_beaming.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 6, "Passion": 14},
+                },
+                {
+                    "Text": "Nothing you need to know.",
+                    "Response": "Nothing I need?! I need all of it!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "You'll paste it in a second, and it'll be gone~",
+            "Question": "Do you ever wish things could stay with you forever~?",
+            "Answers": [
+                {
+                    "Text": "No. Nothing lasts.",
+                    "Response": "NOTHING?! I do!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "Only you.",
+                    "Response": "Hehe~ I'm staying forever~",
+                    "ReactionImage": "una/face_heart_eyes.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 6, "Passion": 14},
+                },
+                {
+                    "Text": "Some things, I guess.",
+                    "Response": "Some things~? Like me~?",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+            ],
+        },
+    ],
+    "Upset": [
+        {
+            "Intro": "...You keep little pieces of things.",
+            "Question": '...Is there anything of mine you\'d keep like "{clip}"?',
+            "Answers": [
+                {
+                    "Text": "Everything you've told me.",
+                    "Response": "...Okay. Keep it safe.",
+                    "ReactionImage": "una/face_nervous.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 9, "Passion": 7},
+                },
+                {
+                    "Text": "I don't know what I'd keep.",
+                    "Response": "...That's sad.",
+                    "ReactionImage": "una/face_hurt.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 9},
+                },
+                {
+                    "Text": "Not really.",
+                    "Response": "...Okay. Nothing, then.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 17, "Sadness": 10},
+                },
+            ],
+        },
+        {
+            "Intro": "...It'll be gone the next time you copy something.",
+            "Question": "...Is that how easy it would be to replace me?",
+            "Answers": [
+                {
+                    "Text": "I hope not.",
+                    "Response": "...You hope.",
+                    "ReactionImage": "una/face_hurt.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 5},
+                },
+                {
+                    "Text": "Pretty much.",
+                    "Response": "...One copy and I'm gone.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                },
+                {
+                    "Text": "You can't be replaced.",
+                    "Response": "...Don't let anyone try.",
+                    "ReactionImage": "una/face_eyes_closed.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 9, "Passion": 7},
+                },
+            ],
+        },
+        {
+            "Intro": "...You kept that, though.",
+            "Question": '...Is "{clip}" worth more than anything I said today?',
+            "Answers": [
+                {
+                    "Text": "Yeah, honestly.",
+                    "Response": "...I said a lot today.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                },
+                {
+                    "Text": "No. Yours are better.",
+                    "Response": "...Okay. Then remember them.",
+                    "ReactionImage": "una/face_eyes_closed_shy.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 9, "Passion": 6},
+                },
+                {
+                    "Text": "It's just for something.",
+                    "Response": "...Something. Not me.",
+                    "ReactionImage": "una/face_hurt.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 5},
+                },
+            ],
+        },
+    ],
+    "Enraged": [
+        {
+            "Intro": "You thought nobody would notice.",
+            "Question": "What else have you copied today?! EVERYTHING.",
+            "Answers": [
+                {
+                    "Text": "Nothing. Just that.",
+                    "Response": "...Just that. Okay.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 4, "Passion": 5},
+                },
+                {
+                    "Text": "A few school things.",
+                    "Response": "...School. Fine.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": 2},
+                },
+                {
+                    "Text": "That's none of your business.",
+                    "Response": "I'LL FIND THE REST MYSELF.",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 20, "Happiness": -15},
+                },
+            ],
+        },
+        {
+            "Intro": "You copy things to keep them close.",
+            "Question": "Do you keep ANYTHING of mine that close?!",
+            "Answers": [
+                {
+                    "Text": "Everything you say.",
+                    "Response": "...Prove it. Say one back.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 4, "Passion": 5},
+                },
+                {
+                    "Text": "I'm trying to.",
+                    "Response": "...Try harder.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": 2},
+                },
+                {
+                    "Text": "Why would I?",
+                    "Response": "BECAUSE I'M WORTH KEEPING.",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 20, "Happiness": -15},
+                },
+            ],
+        },
+        {
+            "Intro": "That won't stay there forever.",
+            "Question": 'When "{clip}" is gone, will you even remember it?!',
+            "Answers": [
+                {
+                    "Text": "Not like I remember you.",
+                    "Response": "...Remember that too.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 4, "Passion": 5},
+                },
+                {
+                    "Text": "Probably not.",
+                    "Response": "...Then let it go now.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": 2},
+                },
+                {
+                    "Text": "It matters more than you.",
+                    "Response": "MORE THAN ME?! WORDS?!",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 20, "Happiness": -15},
+                },
+            ],
+        },
+    ],
+}

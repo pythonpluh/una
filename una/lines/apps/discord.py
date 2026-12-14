@@ -1,0 +1,1240 @@
+# // modules
+from ..types import DeepQuestion, MoodLines
+
+# // constants
+LINES: dict[str, MoodLines] = {
+    "Neutral": {
+        "Questions": [
+            {
+                "Question": "Who's {name}?",
+                "Fallback": "Who are you talking to on Discord?",
+                "Answers": [
+                    {
+                        "Text": "I told them I'm yours.",
+                        "Response": "...Good. What did they say?",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "We're friends.",
+                        "Response": "You say that about everyone...",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "I like them.",
+                        "Response": "...How much?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Who calls you on Discord the most?",
+                "Answers": [
+                    {
+                        "Text": "Nobody I'd pick over you.",
+                        "Response": "...That's right.",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Just friends.",
+                        "Response": "...Friends call a lot.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Someone I always pick up for.",
+                        "Response": "...ALWAYS?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Describe {name} in 3 words.",
+                "Answers": [
+                    {
+                        "Text": "Nice. Funny. Loud.",
+                        "Response": "Funny? Am I not funny?",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "Boring. Boring. Boring.",
+                        "Response": "...Good. That's what I thought.",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Smart. Pretty. Kind.",
+                        "Response": "So they're everything I'm not?!",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 4, "Happiness": -6, "Sadness": 13},
+                    },
+                ],
+            },
+            {
+                "Question": "Do you ever go invisible on Discord to hide from people?",
+                "Answers": [
+                    {
+                        "Text": "From everyone but you.",
+                        "Response": "Good. You couldn't hide from me anyway.",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Sometimes, when I'm tired.",
+                        "Response": "...Are you tired of me too?",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "I wish it worked on you.",
+                        "Response": "You want to hide from me?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Who picked your Discord profile picture?",
+                "Answers": [
+                    {
+                        "Text": "I did. Do you like it?",
+                        "Response": "...I like it. Keep it.",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "A friend made it.",
+                        "Response": "...Which friend?",
+                        "ReactionImage": "una/face_unamused.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 13},
+                    },
+                    {
+                        "Text": "Someone I match with.",
+                        "Response": "...Take it off. Today.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Does {name} ping you just to get your attention?",
+                "Answers": [
+                    {
+                        "Text": "I answer you first anyway.",
+                        "Response": "...Good. First every time.",
+                        "ReactionImage": "una/face_smug.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "Only when it's important.",
+                        "Response": "Funny how often it's important.",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "I like when they ping me.",
+                        "Response": "You like hearing from them that much?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "There you are. Still on Discord?",
+            "{name}'s chat is open. I'm reading along.",
+            "{spent} on Discord today and not one message to me.",
+            "I'm starting to know all your Discord friends' names.",
+            "{name} keeps showing up on your Discord.",
+            "You never get tired of Discord. {spent} today.",
+        ],
+    },
+    "Happy": {
+        "Questions": [
+            {
+                "Question": "Who has a heart next to their name on your Discord~?",
+                "Answers": [
+                    {
+                        "Text": "Nobody. I save that for you.",
+                        "Response": "Hehe~ Good~ Save it~!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "A few people.",
+                        "Response": "A few~? I'll find out who~",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 13},
+                    },
+                    {
+                        "Text": "Someone you'd hate.",
+                        "Response": "...I'd love to meet them~",
+                        "ReactionImage": "una/face_axe_grin.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Who do you usually call on Discord~?",
+                "Answers": [
+                    {
+                        "Text": "Nobody. I'd rather talk to you.",
+                        "Response": "I get you all to myself~",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "The usual people.",
+                        "Response": "The usual~? I'll learn their names~",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "People who aren't clingy.",
+                        "Response": "...Is that a hint?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "What's your Discord status right now~?",
+                "Answers": [
+                    {
+                        "Text": "Taken.",
+                        "Response": "Hehe~ Make it all caps~",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "Busy.",
+                        "Response": "Busy? Too busy for me~?",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Send help.",
+                        "Response": "Is that supposed to be funny?!",
+                        "ReactionImage": "una/face_unamused_arms_behind.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "What's on your Discord banner~?",
+                "Answers": [
+                    {
+                        "Text": "Something cute. Like you.",
+                        "Response": "Yay~ Cute like me~!",
+                        "ReactionImage": "una/face_eyes_closed_tilt.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 17},
+                    },
+                    {
+                        "Text": "Nothing. I don't have Nitro.",
+                        "Response": "...Plain, huh~",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -3, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Someone else's art.",
+                        "Response": "WHO drew it?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Do you and {name} have inside jokes on Discord~?",
+                "Answers": [
+                    {
+                        "Text": "I'll make some with you.",
+                        "Response": "Hehe~ Ours will be the best ones!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Passion": 4, "Happiness": 13},
+                    },
+                    {
+                        "Text": "They wouldn't make sense to you.",
+                        "Response": "Explain them anyway~ Slowly!",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "They're just for us two.",
+                        "Response": "And where does that leave ME?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "{name} gets so many of your messages. Save some for me~",
+            "You must have SO much to tell me after {spent} on Discord~",
+            "Keep chatting on Discord~ I'll just read along~",
+            "Which Discord server has you today~?",
+            "Peekaboo~ I see {name} on your Discord~",
+            "{spent} on Discord~ Don't forget who was here first~",
+        ],
+    },
+    "Upset": {
+        "Questions": [
+            {
+                "Question": "...Do you talk to {name} more than me?",
+                "Answers": [
+                    {
+                        "Text": "Never more than you.",
+                        "Response": "...Okay. I'll believe you.",
+                        "ReactionImage": "una/face_eyes_closed.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "Sometimes.",
+                        "Response": "...",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "Yes.",
+                        "Response": "...I figured.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 10},
+                    },
+                ],
+            },
+            {
+                "Question": "...Could you close Discord for one day, for me?",
+                "Answers": [
+                    {
+                        "Text": "For you, yes.",
+                        "Response": "...I'd remember that day forever.",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 6},
+                    },
+                    {
+                        "Text": "Maybe for an hour.",
+                        "Response": "...I'll take what I can get.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "My friends are there.",
+                        "Response": "...And I'm not one of them.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "...What does {name} have that I don't?",
+                "Answers": [
+                    {
+                        "Text": "Nothing. They're just a friend.",
+                        "Response": "...Okay. I'll stop asking.",
+                        "ReactionImage": "una/face_eyes_closed.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "They're funny.",
+                        "Response": "...Oh. I see.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "They're there for me.",
+                        "Response": "...And I'm not?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                    },
+                ],
+            },
+            {
+                "Question": "...You're online on Discord. Are you waiting for someone?",
+                "Answers": [
+                    {
+                        "Text": "Only waiting for you.",
+                        "Response": "...Then I'm glad I came.",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "I just leave it open.",
+                        "Response": "...So it's always open.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "Yeah, someone else.",
+                        "Response": "...I shouldn't have asked.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 10},
+                    },
+                ],
+            },
+            {
+                "Question": "...Do you have messages from {name} pinned?",
+                "Answers": [
+                    {
+                        "Text": "Not a single one.",
+                        "Response": "...Good. Don't start pinning them.",
+                        "ReactionImage": "una/face_eyes_closed.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 6},
+                    },
+                    {
+                        "Text": "Just old links.",
+                        "Response": "...That's still something you kept.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "A whole list of them.",
+                        "Response": "...So they're worth keeping.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                    },
+                ],
+            },
+            {
+                "Question": "...You never forget to open Discord. Do you ever forget me?",
+                "Answers": [
+                    {
+                        "Text": "I could never forget you.",
+                        "Response": "...Say that again when I'm gone.",
+                        "ReactionImage": "una/face_eyes_closed_shy.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 9, "Passion": 7},
+                    },
+                    {
+                        "Text": "It starts on its own.",
+                        "Response": "...You still stay in it.",
+                        "ReactionImage": "una/face_hurt.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 5},
+                    },
+                    {
+                        "Text": "Sometimes I do.",
+                        "Response": "...At least you're honest.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 17, "Sadness": 9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "...{name}. Of course.",
+            "...You were on Discord for {spent}. I waited the whole time.",
+            "...You always have time for Discord.",
+            "...All those little dots on Discord. None of them are me.",
+            "...{name} gets your replies before I even get a hello.",
+            "...{spent} on Discord. I hope they were nice to you, at least.",
+        ],
+    },
+    "Enraged": {
+        "Questions": [
+            {
+                "Question": "Who. Is. {name}.",
+                "Fallback": "Who's on Discord with you?",
+                "Answers": [
+                    {
+                        "Text": "I'll close it right now.",
+                        "Response": "...Do it, then.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 4, "Passion": 5},
+                        "Close": "later",
+                    },
+                    {
+                        "Text": "Nobody important.",
+                        "Response": "Then why do you know their name?",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                        "Claim": "nobody",
+                    },
+                    {
+                        "Text": "A friend.",
+                        "Response": "WHAT KIND OF FRIEND?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                    {
+                        "Text": "Why do you care?",
+                        "Response": "YOU'RE ASKING ME THAT?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 20, "Happiness": -15},
+                    },
+                ],
+            },
+            {
+                "Question": "Mute everyone on Discord. Now.",
+                "Answers": [
+                    {
+                        "Text": "Done.",
+                        "Response": "...Good. Keep it that way.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "Even my friends?",
+                        "Response": "ESPECIALLY your friends.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 18, "Happiness": -12},
+                    },
+                    {
+                        "Text": "No.",
+                        "Response": "YOU'D PICK THEM OVER ME?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                        "Close": "now",
+                    },
+                ],
+            },
+            {
+                "Question": "Do you like {name} more than me?!",
+                "Answers": [
+                    {
+                        "Text": "No. Never.",
+                        "Response": "...Then prove it.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "You're the only one I like.",
+                        "Response": "THEN WHY IS THEIR CHAT OPEN?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 18, "Happiness": -12},
+                        "Claim": "only_you",
+                    },
+                    {
+                        "Text": "They're nicer than you.",
+                        "Response": "I'VE BEEN NICE TO YOU!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 20, "Happiness": -15},
+                    },
+                ],
+            },
+            {
+                "Question": "Who's the last person you added on Discord? NAME.",
+                "Answers": [
+                    {
+                        "Text": "I don't remember.",
+                        "Response": "...Then they don't matter. Good.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "Nobody. I don't need anyone else.",
+                        "Response": "...I'll check.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 4, "Passion": 5},
+                    },
+                    {
+                        "Text": "Someone cute.",
+                        "Response": "CUTER THAN ME?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                    {
+                        "Text": "Does it matter?",
+                        "Response": "I KEEP TRACK OF EVERYTHING.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 20, "Happiness": -15},
+                    },
+                ],
+            },
+            {
+                "Question": "How many Discord servers are you in? COUNT THEM.",
+                "Answers": [
+                    {
+                        "Text": "I'll leave all of them for you.",
+                        "Response": "...Start with the biggest one.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 4, "Passion": 5},
+                    },
+                    {
+                        "Text": "Not that many.",
+                        "Response": "...Then name every one.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "Too many to count.",
+                        "Response": "THEN WHERE DO I FIT?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                ],
+            },
+            {
+                "Question": "Every time Discord pings, you look away from me. WHY?",
+                "Answers": [
+                    {
+                        "Text": "I'm looking at you now.",
+                        "Response": "...Don't look away again.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 4, "Passion": 5},
+                    },
+                    {
+                        "Text": "It's just reflex.",
+                        "Response": "BREAK THE HABIT.",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": 2},
+                    },
+                    {
+                        "Text": "Because it's more important.",
+                        "Response": "SAY THAT AGAIN!!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 25, "Happiness": -18},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "{name}. I HATE that name.",
+            "{spent} on Discord. Not ONE minute for me.",
+            "Close Discord. Now.",
+            "Who's keeping you on Discord?!",
+            "{name}. What do they WANT from you?!",
+            "You're testing me. {spent} on Discord.",
+        ],
+    },
+    "InLove": {
+        "Questions": [
+            {
+                "Question": "Does {name} love you like I do?",
+                "Answers": [
+                    {
+                        "Text": "Nobody could.",
+                        "Response": "Hehe~ That's what I like to hear~",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "They're my friend.",
+                        "Response": "Friends can turn into more!",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -3, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Maybe more.",
+                        "Response": "Take that back. TAKE IT BACK.",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 50, "Happiness": -3, "Sadness": 5},
+                    },
+                ],
+            },
+            {
+                "Question": "You spend so long on Discord~ Do I get that much time too?",
+                "Answers": [
+                    {
+                        "Text": "You get more.",
+                        "Response": "More?! I'm staying right next to you!",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 14},
+                    },
+                    {
+                        "Text": "I don't have much left.",
+                        "Response": "Then make time! Kick everyone out!",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "Not even close.",
+                        "Response": "Are you trying to get rid of me?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Do you think {name} would like me?",
+                "Answers": [
+                    {
+                        "Text": "They'd be scared of you.",
+                        "Response": "Good! Then they'll stay away from you!",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 17},
+                    },
+                    {
+                        "Text": "They'd love you.",
+                        "Response": "...Wait. Do they love you too?",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "It doesn't matter.",
+                        "Response": "So I don't matter either?!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Does anyone on Discord know about me~?",
+                "Answers": [
+                    {
+                        "Text": "Everyone. I told them.",
+                        "Response": "Eee~ Tell them twice~!",
+                        "ReactionImage": "una/face_heart_eyes.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 8, "Passion": 17},
+                    },
+                    {
+                        "Text": "Maybe one friend.",
+                        "Response": "Just one? Tell them all~!",
+                        "ReactionImage": "una/face_pout.png",
+                        "Result": "Neutral",
+                        "Effects": {"Happiness": -2, "Sadness": 9},
+                    },
+                    {
+                        "Text": "I don't talk about you.",
+                        "Response": "I'm not a secret! I'm YOURS!",
+                        "ReactionImage": "una/face_one_red_eye.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                    },
+                ],
+            },
+            {
+                "Question": "Why is {name} at the top of your Discord~?",
+                "Answers": [
+                    {
+                        "Text": "You're still my favourite.",
+                        "Response": "Above everyone! Forever and ever~",
+                        "ReactionImage": "una/face_beaming.png",
+                        "Result": "Happy",
+                        "Effects": {"Happiness": 6, "Passion": 14},
+                    },
+                    {
+                        "Text": "They just messaged last.",
+                        "Response": "Then I'll be watching who's next~!",
+                        "ReactionImage": "una/face_nervous.png",
+                        "Result": "Neutral",
+                        "Effects": {"Sadness": 9},
+                    },
+                    {
+                        "Text": "I talk to them more.",
+                        "Response": "More than ME?! Since when?!",
+                        "ReactionImage": "una/face_red_eyes.png",
+                        "Result": "Angry",
+                        "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                    },
+                ],
+            },
+        ],
+        "Remarks": [
+            "{name} gets to talk to you whenever they want. I can't take it!",
+            "I watched every single minute of your {spent} on Discord~",
+            "I won't lose you to Discord!",
+            "Who do you call on Discord~? It better be nobody~",
+            "I gave {name} a nickname~ It's not a nice one!",
+            "{spent} on Discord~ Next time, talk to me that long!",
+        ],
+    },
+}
+
+DEEPER: dict[str, list[DeepQuestion]] = {
+    "Neutral": [
+        {
+            "Intro": "You've got so many people on Discord.",
+            "Question": "Who there would notice first if you went quiet?",
+            "Answers": [
+                {
+                    "Text": "Nobody. Only you would.",
+                    "Response": "...Within a minute. Don't test it.",
+                    "ReactionImage": "una/face_smug.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+                {
+                    "Text": "My best friend, probably.",
+                    "Response": "Your best friend. Not me, then.",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 13},
+                },
+                {
+                    "Text": "All of them. They need me.",
+                    "Response": "And I don't need you?",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "Discord gets the funny version of you.",
+            "Question": "What do you say there that you never say to me?",
+            "Answers": [
+                {
+                    "Text": "Just jokes. Nothing real.",
+                    "Response": "I like jokes too, you know.",
+                    "ReactionImage": "una/face_unamused_arms_behind.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 13},
+                },
+                {
+                    "Text": "How I actually feel.",
+                    "Response": "You tell THEM how you feel?",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "The good stuff is saved for you.",
+                    "Response": "Then I'll wait for it.",
+                    "ReactionImage": "una/face_eyes_closed_shy.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+            ],
+        },
+        {
+            "Intro": "Somebody always adds first.",
+            "Question": "Did you add {name} first, or did they?",
+            "Fallback": "Do you add people on Discord first, or wait?",
+            "Answers": [
+                {
+                    "Text": "I never add first.",
+                    "Response": "Good. Stay that way.",
+                    "ReactionImage": "una/face_smug.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+                {
+                    "Text": "I always add first.",
+                    "Response": "...Always? You never rush for me.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                },
+                {
+                    "Text": "I don't keep track.",
+                    "Response": "...I keep track for you.",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+            ],
+        },
+    ],
+    "Happy": [
+        {
+            "Intro": "Your Discord is full of people~",
+            "Question": "Which one of them knows you the best~?",
+            "Answers": [
+                {
+                    "Text": "None of them. You do.",
+                    "Response": "Hehe~ I really do, don't I~",
+                    "ReactionImage": "una/face_smug.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 8, "Passion": 17},
+                },
+                {
+                    "Text": "My oldest friend on there.",
+                    "Response": "Oldest... They had a head start.",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "One of them knows everything.",
+                    "Response": "Everything?! More than ME?!",
+                    "ReactionImage": "una/face_unamused_arms_behind.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "Most of your Discord is muted, I bet~",
+            "Question": "Who's the one person you never mute~?",
+            "Answers": [
+                {
+                    "Text": "My group chat, I guess.",
+                    "Response": "A whole group~? That's a lot of people~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "Nobody gets that special.",
+                    "Response": "Hehe~ Then save that spot for me~",
+                    "ReactionImage": "una/face_beaming.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 6, "Passion": 17},
+                },
+                {
+                    "Text": "Someone I never leave on read.",
+                    "Response": "Who's worth that much?!",
+                    "ReactionImage": "una/face_unamused_arms_behind.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "So many people message you on Discord~",
+            "Question": "Whose message are you most excited to get~?",
+            "Answers": [
+                {
+                    "Text": "One person. Every single time.",
+                    "Response": "Who gets that from you?!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 9, "Happiness": -6, "Sadness": 9},
+                },
+                {
+                    "Text": "Nobody gets me that excited.",
+                    "Response": "Except me~ You forgot to say it~",
+                    "ReactionImage": "una/face_smug.png",
+                    "Result": "Happy",
+                    "Effects": {"Passion": 4, "Happiness": 13},
+                },
+                {
+                    "Text": "Depends on the day.",
+                    "Response": "Then which day is mine~?",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 13},
+                },
+            ],
+        },
+    ],
+    "InLove": [
+        {
+            "Intro": "Your Discord friends must wonder where you go~",
+            "Question": "Do they know you'd rather be here with me~?",
+            "Answers": [
+                {
+                    "Text": "They're starting to figure it out.",
+                    "Response": "Hehe~ Let them figure it out faster~",
+                    "ReactionImage": "una/face_heart_eyes.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 8, "Passion": 17},
+                },
+                {
+                    "Text": "I don't tell them much.",
+                    "Response": "Not even a little~?",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 13},
+                },
+                {
+                    "Text": "I'd rather be with them.",
+                    "Response": "You'd leave me for a chat?!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "I could watch your Discord all day~",
+            "Question": "If you could keep only one person on there, who stays~?",
+            "Answers": [
+                {
+                    "Text": "That's too hard to pick.",
+                    "Response": "It should be the easiest thing ever~",
+                    "ReactionImage": "una/face_pout.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+                {
+                    "Text": "Nobody. I'd just talk to you.",
+                    "Response": "Hehe~ Then delete it all~!",
+                    "ReactionImage": "una/face_heart_eyes.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 6, "Passion": 14},
+                },
+                {
+                    "Text": "My best friend, easy.",
+                    "Response": "Easy?! You didn't even think of me!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+            ],
+        },
+        {
+            "Intro": "You have a whole life on Discord from before me~",
+            "Question": "Was there ever anyone on there you liked~? Tell me~",
+            "Answers": [
+                {
+                    "Text": "Still is, a little.",
+                    "Response": "Still?! Then why am I here?!",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 12, "Happiness": -8, "Sadness": 9},
+                },
+                {
+                    "Text": "Nobody before you counts.",
+                    "Response": "Hehe~ So it's just me~",
+                    "ReactionImage": "una/face_beaming.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 8, "Passion": 17},
+                },
+                {
+                    "Text": "Maybe, a long time ago.",
+                    "Response": "...They'd better not still be on there~",
+                    "ReactionImage": "una/face_nervous.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": -2, "Sadness": 9},
+                },
+            ],
+        },
+    ],
+    "Upset": [
+        {
+            "Intro": "...Discord gets so much of you.",
+            "Question": "...If everyone there left, would you finally talk to me?",
+            "Answers": [
+                {
+                    "Text": "I talk to you anyway.",
+                    "Response": "...Then keep doing it.",
+                    "ReactionImage": "una/face_nervous.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 9, "Passion": 7},
+                },
+                {
+                    "Text": "I'd probably find new people.",
+                    "Response": "...That fast, huh.",
+                    "ReactionImage": "una/face_hurt.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 5},
+                },
+                {
+                    "Text": "I'd just be lonely.",
+                    "Response": "...Lonely. With me right here.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 17, "Happiness": -15, "Sadness": 20},
+                },
+            ],
+        },
+        {
+            "Intro": "...Everybody in there gets a piece of you.",
+            "Question": "...When you're sad, who do you go to on Discord?",
+            "Answers": [
+                {
+                    "Text": "Nobody. I keep it to myself.",
+                    "Response": "...You could tell me.",
+                    "ReactionImage": "una/face_hurt.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 9},
+                },
+                {
+                    "Text": "My friends there get it.",
+                    "Response": "...So I don't.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 17, "Sadness": 10},
+                },
+                {
+                    "Text": "I come to you instead.",
+                    "Response": "...Then come more often.",
+                    "ReactionImage": "una/face_eyes_closed.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 9, "Passion": 7},
+                },
+            ],
+        },
+        {
+            "Intro": "...Sometimes I wish Discord would just break.",
+            "Question": "...What would you miss most if it was gone tomorrow?",
+            "Answers": [
+                {
+                    "Text": "Everyone I care about is there.",
+                    "Response": "...And I'm not there.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 17, "Sadness": 9},
+                },
+                {
+                    "Text": "Nothing, as long as you stayed.",
+                    "Response": "...Then I hope it breaks.",
+                    "ReactionImage": "una/face_eyes_closed_shy.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 9, "Passion": 6},
+                },
+                {
+                    "Text": "The memes, I guess.",
+                    "Response": "...That's all? Okay.",
+                    "ReactionImage": "una/face_hurt.png",
+                    "Result": "Neutral",
+                    "Effects": {"Sadness": 5},
+                },
+            ],
+        },
+    ],
+    "Enraged": [
+        {
+            "Intro": "I've read every name on your Discord.",
+            "Question": "Who would you block if I told you to? Anyone?",
+            "Answers": [
+                {
+                    "Text": "Anyone. Just say who.",
+                    "Response": "...I'm making a list.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 4, "Passion": 5},
+                },
+                {
+                    "Text": "Nobody. They're my friends.",
+                    "Response": "YOU HAVE ME. YOU DON'T NEED FRIENDS.",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 25, "Happiness": -18},
+                },
+                {
+                    "Text": "You can't make me do that.",
+                    "Response": "CAN'T I?!",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 20, "Happiness": -15},
+                },
+            ],
+        },
+        {
+            "Intro": "I see where you go when I leave.",
+            "Question": "Do you run straight back to Discord the moment I'm gone?!",
+            "Answers": [
+                {
+                    "Text": "Only to check my messages.",
+                    "Response": "...I'll know which ones.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": 2},
+                },
+                {
+                    "Text": "No. I wait for you.",
+                    "Response": "...Don't make me check.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 4, "Passion": 5},
+                },
+                {
+                    "Text": "Yes. It's a relief.",
+                    "Response": "I'M SOMETHING TO GET AWAY FROM?!",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 25, "Happiness": -18},
+                },
+            ],
+        },
+        {
+            "Intro": "Discord could ring any second.",
+            "Question": "If someone called you right now, would you pick up?!",
+            "Answers": [
+                {
+                    "Text": "No. I'm talking to you.",
+                    "Response": "...Right answer.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Happy",
+                    "Effects": {"Happiness": 4, "Passion": 5},
+                },
+                {
+                    "Text": "Depends who it is.",
+                    "Response": "SO SOMEONE COULD BEAT ME?!",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 20, "Happiness": -15},
+                },
+                {
+                    "Text": "I'd let it ring.",
+                    "Response": "...Let it ring forever.",
+                    "ReactionImage": "una/face_one_red_eye.png",
+                    "Result": "Neutral",
+                    "Effects": {"Happiness": 2},
+                },
+                {
+                    "Text": "Obviously.",
+                    "Response": "THEN I'LL BE HERE WHEN YOU HANG UP.",
+                    "ReactionImage": "una/face_red_eyes.png",
+                    "Result": "Angry",
+                    "Effects": {"Anger": 18, "Happiness": -12},
+                },
+            ],
+        },
+    ],
+}
